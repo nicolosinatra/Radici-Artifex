@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Esplorare — griglia e mappa (barra filtri condivisa)
+   ========================================================================== */
+:root { --bar-top: 120px; --grid-top: 260px; --grid-title: 20px; }
+@media (min-width: 800px)  { :root { --bar-top: 140px; --grid-top: 221px; --grid-title: 24px; } }
+@media (min-width: 1280px) { :root { --grid-title: 28px; } }
+
+/* ---------- Barra filtri ---------- */
+.explore-bar {
+  position: fixed;
+  z-index: 45;
+  left: 0; right: 0; top: 0;
+  max-height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: var(--bar-top) 0 30px;
+  background: var(--c-bg);
+}
+.explore-bar__row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 var(--side);
+}
+@media (min-width: 800px) {
+  .explore-bar__row { flex-direction: row; justify-content: space-between; align-items: stretch; padding: 0 40px; }
+}
+
+.filters-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 39px;
+  padding: 10px;
+  background: var(--c-white);
+  border: 1px solid var(--c-brown);
+  font-weight: 300;
+  line-height: 1.2;
+}
+@media (min-width: 800px) { .filters-toggle { width: 300px; } }
+.filters-toggle__chevron { width: 10px; height: 20px; transform: rotate(90deg); transition: transform .2s; }
+.filters-toggle[aria-expanded="true"] .filters-toggle__chevron { transform: rotate(-90deg); }
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 39px;
+  padding: 10px 20px;
+  background: var(--c-white);
+  border: 1px solid var(--c-brown);
+  border-radius: 100px;
+}
+.search__icon { width: 18px; height: 18px; flex-shrink: 0; }
+.search input {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  font-weight: 300;
+  line-height: 1.2;
+}
+@media (min-width: 800px) { .search input { width: 217px; } }
+.search input::placeholder { color: var(--c-brown); opacity: .5; }
+.search input:focus { outline: none; }
+.search:focus-within { outline: 2px solid var(--c-orange); outline-offset: 1px; }
+
+/* Pannello filtri espanso */
+.filters { display: none; flex-direction: column; gap: 40px; }
+.filters.is-open { display: flex; }
+.filters__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 0 var(--side);
+}
+@media (min-width: 1280px) { .filters__groups { flex-direction: row; padding: 0 40px; } }
+.filters__group { display: flex; flex-direction: column; gap: 24px; flex: 1 1 0; }
+.filters__title { font-family: var(--f-serif); font-size: var(--fs-h2); line-height: 1; }
+.filters__chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+  border-top: 1px solid var(--c-brown);
+  border-bottom: 1px solid var(--c-brown);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.chip img { height: 18px; width: calc(18px * var(--ar)); }
+.chip:hover { color: var(--c-orange); }
+.chip[aria-pressed="true"] { border-color: var(--c-orange); color: var(--c-orange); }
+.filters > .btn { box-shadow: inset 0 1px 0 var(--c-brown), inset 0 -1px 0 var(--c-brown); }
+
+/* Pulsante Map / Grid */
+.view-switch {
+  position: fixed;
+  z-index: 46;
+  right: var(--side);
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 55px;
+  height: 50px;
+  padding: 10px 5px;
+  background: var(--c-bg);
+  border: 1px solid var(--c-brown);
+  line-height: 1.2;
+}
+.view-switch:hover { background: var(--c-orange); border-color: var(--c-orange); color: var(--c-bg); }
+
+/* ---------- Griglia ---------- */
+.griglia { padding: var(--grid-top) 40px 100px; }
+.griglia__cols { columns: 1; column-gap: 20px; }
+.griglia__col { display: contents; }          /* mobile/tablet: le schede scorrono in colonne */
+@media (min-width: 800px)  { .griglia__cols { columns: 2; } }
+@media (min-width: 1280px) {                   /* desktop: 4 colonne fisse come in Figma */
+  .griglia__cols { columns: auto; display: flex; align-items: flex-start; gap: 20px; }
+  .griglia__col { display: flex; flex-direction: column; gap: 20px; flex: 1 1 0; min-width: 0; }
+  .griglia__col .opera { margin-bottom: 0; }
+}
+
+.opera {
+  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.opera__title { font-family: var(--f-serif); font-size: var(--grid-title); line-height: 1; }
+.opera__media { width: 100%; }
+.opera__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.opera__img--crop { inset: auto; max-width: none; object-fit: fill; }
+.opera__tags { display: flex; flex-wrap: wrap; gap: 5px 10px; }
+
+/* ---------- Mappa ---------- */
+.mappa { position: fixed; inset: 0; z-index: 1; }
+.mappa iframe { width: 100%; height: 100%; border: 0; display: block; }

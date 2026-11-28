@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Sperimentare
+   ========================================================================== */
+.raccolte {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  padding: 0 var(--side) 100px;
+}
+@media (min-width: 1280px) {
+  .raccolte { padding: 50px 60px 100px; }
+}
+
+.nuova-raccolta {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 30px 0;
+  text-align: left;
+  border-radius: 20px;
+}
+@media (min-width: 800px) {
+  .nuova-raccolta { padding: 30px 40px; }
+}
+
+/* Cerchio arancione con il + bianco */
+.plus-circle {
+  position: relative;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--c-orange);
+  border: 1px solid var(--c-orange);
+  transition: background-color .2s, border-color .2s;
+}
+.plus-circle::before, .plus-circle::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 28px; height: 2px;
+  margin: -1px 0 0 -14px;
+  background: var(--c-white);
+}
+.plus-circle::after { transform: rotate(90deg); }
+/* hover: cerchio chiaro con bordo e + marroni */
+.nuova-raccolta:hover .plus-circle { background: var(--c-bg); border-color: var(--c-brown); }
+.nuova-raccolta:hover .plus-circle::before,
+.nuova-raccolta:hover .plus-circle::after { background: var(--c-brown); }
+
+.raccolte__grid {
+  min-height: 278px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 20px 30px;
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Accedi — ARTIFEX</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/pages/autenticazione.css" />
+</head>
+<body class="bg-grey">
+
+  <a href="index.html" class="site-logo" aria-label="ARTIFEX — homepage">
+    <img src="assets/img/logo-artifex-mobile.svg" alt="ARTIFEX" />
+  </a>
+
+  <div class="auth-gif" aria-hidden="true">
+    <img src="assets/img/icone-ambiti.gif" alt="" />
+  </div>
+
+  <main class="auth">
+    <form class="auth-card" action="profilo-personale.html">
+      <div class="auth-card__head">
+        <img class="auth-card__icon" src="assets/img/figma/579b729f0687e335e1b27424a4e8da256642081f.svg" alt="" />
+        <h1 class="t-sub">Benvenut* in ARTIFEX</h1>
+        <p class="t-body">Inizia creando un account</p>
+      </div>
+
+      <div class="auth-card__fields">
+        <label class="sr-only" for="email">Email</label>
+        <input class="field" id="email" type="email" placeholder="Email" autocomplete="email" />
+        <label class="sr-only" for="password">Password</label>
+        <input class="field" id="password" type="password" placeholder="Password" autocomplete="new-password" />
+        <p class="auth-card__terms">Continuando stai accettando i <a href="#" class="u">Termini</a> e l’<a href="#" class="u">Informativa sulla privacy</a></p>
+      </div>
+
+      <button type="submit" class="btn btn--primary">Continua &gt;</button>
+    </form>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

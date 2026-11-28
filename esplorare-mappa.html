@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Esplorare (mappa) — ARTIFEX</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/pages/esplorare.css" />
+</head>
+<body class="mappa-page">
+
+  <a href="index.html" class="site-logo" aria-label="ARTIFEX — homepage">
+    <img src="assets/img/logo-artifex-mobile.svg" alt="ARTIFEX" />
+  </a>
+
+  <!-- Mappa Mapbox (stessa mappa incorporata nel prototipo Figma).
+       Il token NON è nel repository: va messo in js/config.local.js (vedi js/config.example.js). -->
+  <div class="mappa">
+    <iframe id="mappa-frame" title="Mappa degli archivi ARTIFEX"></iframe>
+  </div>
+  <script src="js/config.local.js"></script>
+  <script>
+    (function () {
+      var token = window.MAPBOX_TOKEN;
+      if (!token) { console.warn('Mappa: manca MAPBOX_TOKEN in js/config.local.js'); return; }
+      document.getElementById('mappa-frame').src =
+        'https://api.mapbox.com/styles/v1/nicolosinatra/cmcbp3p0h002f01s498awfozv.html?title=false&access_token=' +
+        encodeURIComponent(token) + '&zoomwheel=false#7.45/44.558/10.755';
+    })();
+  </script>
+
+  <!-- Barra filtri e ricerca -->
+  <div class="explore-bar">
+    <div class="explore-bar__row">
+      <button type="button" class="filters-toggle" data-expand="#filters" aria-expanded="false" aria-controls="filters">
+        <span>Filtri</span>
+        <img src="assets/img/figma/08318cec96128db335977957ec87a1e30aa67abd.svg" alt="" class="filters-toggle__chevron" />
+      </button>
+      <label class="search">
+        <img src="assets/img/figma/b25da22bbdff0636e3595fa09b24c905bc2370a0.svg" alt="" class="search__icon" />
+        <span class="sr-only">Cerca</span>
+        <input type="search" placeholder="Autore, keyword, ..." />
+      </label>
+    </div>
+
+    <div class="filters" id="filters">
+      <div class="filters__groups">
+        <div class="filters__group">
+          <p class="filters__title">Ambiti Creativi</p>
+          <div class="filters__chips" data-choice-group>
+            <button type="button" class="chip" data-choice aria-pressed="true">All</button>
+            <button type="button" class="chip" data-choice aria-pressed="false"><img src="assets/img/figma/55cbdf60162c676725d1e10846c58647b7bf00bc.svg" alt="" style="--ar:1.6755" />Architettura</button>
+            <button type="button" class="chip" data-choice aria-pressed="false"><img src="assets/img/figma/0c56e575574fc071d9bc7c0e961a3e194c0dcfe8.svg" alt="" style="--ar:1.1470" />Audiovisivo</button>
+            <button type="button" class="chip" data-choice aria-pressed="false"><img src="assets/img/figma/65d96f49c814971d21e7a56f424811706c3451d0.svg" alt="" style="--ar:0.8790" />Danza</button>
+            <button type="button" class="chip" data-choice aria-pressed="false"><img src="assets/img/figma/b12e5480e63dbdc400505cdcb365f5028384c358.svg" alt="" style="--ar:0.6337" />Design</button>
+            <button type="button" class="chip" data-choice aria-pressed="false"><img src="assets/img/figma/28d194bbf8fa9a235a7126465b4dc235d34db373.svg" alt="" style="--ar:0.8176" />Editoria</button>
+            <button type="button" class="chip" data-choice aria-pressed="false"><img src="assets/img/figma/a9bd5eb2533e44bc175a13a91a591ab1a7f90741.svg" alt="" style="--ar:1.1951" />Fotografia</button>
+            <button type="button" class="chip" data-choice aria-pressed="false"><img src="assets/img/figma/0d473a97a053e7258a0377fc4550ea945df05f94.svg" alt="" style="--ar:1.1026" />Moda</button>
+            <button type="button" class="chip" data-choice aria-pressed="false"><img src="assets/img/figma/252e641b55f41e61e4d665a8445af85d9d731c8c.svg" alt="" style="--ar:0.9812" />Musica</button>
+          </div>
+        </div>
+        <div class="filters__group">
+          <p class="filters__title">Periodo Storico</p>
+          <div class="filters__chips" data-choice-group>
+            <button type="button" class="chip" data-choice aria-pressed="true">All</button>
+            <button type="button" class="chip" data-choice aria-pressed="false">1900-1920</button>
+            <button type="button" class="chip" data-choice aria-pressed="false">1920-1940</button>
+            <button type="button" class="chip" data-choice aria-pressed="false">1940-1960</button>
+            <button type="button" class="chip" data-choice aria-pressed="false">1960-1980</button>
+            <button type="button" class="chip" data-choice aria-pressed="false">1980-2000</button>
+            <button type="button" class="chip" data-choice aria-pressed="false">2000-2020</button>
+          </div>
+        </div>
+        <div class="filters__group">
+          <p class="filters__title">Fondo Archivistico</p>
+          <div class="filters__chips" data-choice-group>
+            <button type="button" class="chip" data-choice aria-pressed="true">All</button>
+            <button type="button" class="chip" data-choice aria-pressed="false">ArchiNervi</button>
+            <button type="button" class="chip" data-choice aria-pressed="false">LuigiGhirri</button>
+            <button type="button" class="chip" data-choice aria-pressed="false">EnzoMari</button>
+            <button type="button" class="chip" data-choice aria-pressed="false">GioPonti</button>
+            <button type="button" class="chip" data-choice aria-pressed="false">Aterballetto</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn--block" data-expand="#filters">Close</button>
+    </div>
+  </div>
+
+  <h1 class="sr-only">Esplorare — mappa</h1>
+
+  <a href="esplorare-griglia.html" class="view-switch">Grid</a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

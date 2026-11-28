@@ -5,26 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
   <title>ARTIFEX - website</title>
-  <link rel="preload" href="assets/fonts/MartianMono-english.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/pages/home.css" />
 </head>
-<body>
+<body class="home">
 
-  <!-- Logo / header -->
-  <a href="index.html" class="logo" aria-label="link to homepage">
+  <a href="index.html" class="home-logo" aria-label="ARTIFEX — homepage">
     <picture>
       <source media="(min-width: 800px)" srcset="assets/img/logo-artifex.svg" />
       <img src="assets/img/logo-artifex-mobile.svg" alt="ARTIFEX" />
     </picture>
   </a>
 
-  <!-- GIF icone ambiti creativi -->
   <div class="hero-gif">
     <img src="assets/img/icone-ambiti.gif" alt="Gif Icone ambiti creativi" />
   </div>
 
-  <!-- Contenuto principale -->
-  <main class="main">
+  <main class="home-main">
     <section class="hero">
       <div class="testini">
 
@@ -64,27 +61,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Menu overlay -->
-  <nav class="menu-overlay" id="menu-overlay" aria-label="Menu principale" hidden>
-    <ul class="menu-overlay__list">
-      <li><a href="esplorare-griglia.html" class="menu-item">1.ESPLORARE</a></li>
-      <li><a href="documentarsi.html" class="menu-item">2.DOCUMENTARSI</a></li>
-      <li><a href="sperimentare.html" class="menu-item">3.SPERIMENTARE</a></li>
-      <li><a href="about.html" class="menu-item menu-item--last">4.ABOUT</a></li>
-    </ul>
-    <div class="menu-overlay__footer">
-      <a href="profilo-personale.html" class="btn-box">PROFILE</a>
-      <button type="button" class="btn-box" id="lang-toggle"><span>Language : <span class="lang-code">EN</span></span></button>
-    </div>
-  </nav>
-
-  <!-- Pulsante menu (hamburger) -->
-  <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu button" aria-expanded="false" aria-controls="menu-overlay">
-    <span class="menu-btn__bar menu-btn__bar--top"><img src="assets/img/menu-sprite.png" alt="" /></span>
-    <span class="menu-btn__bar menu-btn__bar--mid"><img src="assets/img/menu-sprite.png" alt="" /></span>
-    <span class="menu-btn__bar menu-btn__bar--bot"><img src="assets/img/menu-sprite.png" alt="" /></span>
-  </button>
 
   <script src="js/main.js"></script>
 </body>

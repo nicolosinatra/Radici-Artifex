@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Profilo — ARTIFEX</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/pages/profilo.css" />
+</head>
+<body class="bg-grey">
+
+  <div class="header-band header-band--profilo"></div>
+
+  <a href="index.html" class="site-logo" aria-label="ARTIFEX — homepage">
+    <img src="assets/img/logo-artifex-mobile.svg" alt="ARTIFEX" />
+  </a>
+
+  <!-- Indice laterale -->
+  <nav class="profilo-nav" aria-label="Sezioni del profilo">
+    <a href="#impostazioni">Impostazioni Generali&nbsp;&nbsp;&nbsp;&gt;</a>
+    <a href="#notifiche">Gestione Notifiche&nbsp;&nbsp;&nbsp;&gt;</a>
+    <a href="#sicurezza">Sicurezza&nbsp;&nbsp;&nbsp;&gt;</a>
+  </nav>
+
+  <main class="profilo">
+
+    <!-- Impostazioni generali -->
+    <section class="card" id="impostazioni">
+      <h1 class="t-h3 card__title">Impostazioni Generali</h1>
+      <div class="card__body">
+        <h2 class="t-strong">Informazioni Personali</h2>
+        <label class="label" for="nome">Nome</label>
+        <input class="field field--soft" id="nome" type="text" value="Mario" />
+        <label class="label" for="cognome">Cognome</label>
+        <input class="field field--soft" id="cognome" type="text" value="Rossi" />
+      </div>
+    </section>
+
+    <!-- Gestione notifiche -->
+    <section class="card" id="notifiche">
+      <h2 class="t-h3 card__title">Gestione Notifiche</h2>
+      <div class="card__body card__body--wide">
+        <div class="opt-group">
+          <h3 class="t-strong">Notifiche e-mail</h3>
+          <div class="opt-list" data-choice-group>
+            <button type="button" class="opt" data-choice aria-pressed="false">Desidero ricevere ogni notifica per email</button>
+            <button type="button" class="opt" data-choice aria-pressed="true">Desidero ricevere solo notifiche urgenti per email</button>
+            <button type="button" class="opt" data-choice aria-pressed="false">Non desidero ricevere alcuna notifica per email</button>
+          </div>
+        </div>
+        <div class="opt-group">
+          <h3 class="t-strong">Altre e-mail</h3>
+          <div class="opt-list opt-list--checks">
+            <button type="button" class="check" data-check aria-pressed="false">Inviami la newsletter mensile di Artifex</button>
+            <button type="button" class="check" data-check aria-pressed="false">Inviami notifiche sui nuovi contenuti di Artifex</button>
+            <button type="button" class="check" data-check aria-pressed="false">Tienimi aggiornato su nuovi corsi di formazione disponibili</button>
+            <button type="button" class="check" data-check aria-pressed="false">Mandami avvisi quando qualcuno apporta modifiche alle mie raccolte</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sicurezza -->
+    <section class="card" id="sicurezza">
+      <h2 class="t-h3 card__title">Sicurezza</h2>
+      <div class="card__body">
+        <h3 class="t-strong">Sicurezza</h3>
+        <label class="label" for="email">Cambia email</label>
+        <div class="field-row">
+          <input class="field field--orange" id="email" type="email" value="mario.rossi@gmail.com" />
+          <button type="button" class="btn btn--primary">Aggiorna</button>
+        </div>
+        <label class="label" for="pw1">Cambia password</label>
+        <div class="field-row field-row--tight">
+          <div class="pw">
+            <input class="field field--orange" id="pw1" type="password" placeholder="Nuova Password" />
+            <button type="button" class="pw__eye" aria-label="Mostra password" data-pw="#pw1"></button>
+          </div>
+          <div class="pw">
+            <input class="field field--orange" id="pw2" type="password" placeholder="Conferma Password" aria-label="Conferma password" />
+            <button type="button" class="pw__eye" aria-label="Mostra password" data-pw="#pw2"></button>
+          </div>
+          <button type="button" class="btn btn--primary">Aggiorna</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Il prototipo mostra subito il popup di accesso -->
+  <div hidden data-login-open="Ciao! Per poter gestire il proprio profilo è necessario prima autenticarsi"></div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Mostra/nascondi password
+    document.querySelectorAll('[data-pw]').forEach((b) => b.addEventListener('click', () => {
+      const i = document.querySelector(b.dataset.pw);
+      i.type = i.type === 'password' ? 'text' : 'password';
+    }));
+  </script>
+</body>
+</html>

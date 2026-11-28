@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Ambiti — elenco degli ambiti creativi con icone e miniature
+   ========================================================================== */
+:root {
+  --amb-h: 35px;        /* altezza icone e miniature: 35 / 45 / 70 */
+  --amb-word: 24px;     /* parola: 24 / 70 / 85 */
+  --amb-gap-x: 10px;    /* 10 / 20 / 40 */
+  --amb-link-gap: 10px; /* 10 / 20 / 20 */
+  --amb-pad-r: 50px;    /* 50 / 70 / 90 */
+}
+@media (min-width: 800px) {
+  :root { --amb-h: 45px; --amb-word: 70px; --amb-gap-x: 20px; --amb-link-gap: 20px; --amb-pad-r: 70px; }
+}
+@media (min-width: 1280px) {
+  :root { --amb-h: 70px; --amb-word: 85px; --amb-gap-x: 40px; --amb-pad-r: 90px; }
+}
+
+.ambiti {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: max(100dvh, 700px);
+  padding: 150px var(--amb-pad-r) 40px var(--side);
+}
+@media (min-width: 1280px) {
+  .ambiti { padding: 150px calc(var(--amb-pad-r) + 20px) 60px 60px; }
+}
+
+.ambiti__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-content: flex-end;
+  gap: 25px var(--amb-gap-x);
+}
+
+.ambito__link {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--amb-link-gap);
+}
+.ambito__icon {
+  height: var(--amb-h);
+  width: calc(var(--amb-h) * var(--ar));
+  flex-shrink: 0;
+}
+.ambito__word {
+  font-family: var(--f-serif);
+  font-size: var(--amb-word);
+  line-height: 1;
+  white-space: nowrap;
+  text-underline-position: from-font;
+}
+.ambito__link:hover .ambito__word,
+.ambito__link:focus-visible .ambito__word { text-decoration: underline; }
+
+/* Miniature con filtro arancione */
+.thumb {
+  position: relative;
+  height: var(--amb-h);
+  width: calc(var(--amb-h) * var(--ar));
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-orange);
+  mix-blend-mode: screen;
+}
+.thumb__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb__img--crop { inset: auto; max-width: none; object-fit: fill; }

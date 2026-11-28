@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" height="160.813" overflow="visible" preserveAspectRatio="none" style="display: block;" viewBox="0 0 150 160.813" width="150">
+<g id="Anelli">
+<circle cx="127.386" cy="22.6143" fill="var(--fill-0, #FCFCFC)" id="Ellipse 1" r="22.1143" stroke="var(--stroke-0, #3A2112)"/>
+<circle cx="127.386" cy="138.198" fill="var(--fill-0, #FCFCFC)" id="Ellipse 2" r="22.1143" stroke="var(--stroke-0, #3A2112)"/>
+<path d="M0 15.8847H127.237C130.954 15.8847 133.967 18.8976 133.967 22.6143V22.6143C133.967 26.331 130.954 29.3439 127.237 29.3439H0V15.8847Z" fill="var(--fill-0, #FF5D00)" id="Rectangle 3"/>
+<path d="M0 131.469H127.237C130.954 131.469 133.967 134.482 133.967 138.198V138.198C133.967 141.915 130.954 144.928 127.237 144.928H0V131.469Z" fill="var(--fill-0, #FF5D00)" id="Rectangle 4"/>
+</g>
+</svg>
