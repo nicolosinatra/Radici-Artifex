@@ -1,0 +1,332 @@
+/* ==========================================================================
+   ARTIFEX — homepage
+   Ricostruzione in HTML/CSS del prototipo Figma Sites (artifex.figma.site)
+   Breakpoint: mobile < 800px · tablet 800–1279px · desktop ≥ 1280px
+   ========================================================================== */
+
+/* ---------- Font ---------- */
+@font-face {
+  font-family: "Martian Mono";
+  src: url("../assets/fonts/MartianMono-english.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+  unicode-range: U+0000-00A0, U+00A2-00A9, U+00AC-00AE, U+00B0-00B7, U+00B9-00BA,
+    U+00BC-00BE, U+00D7, U+00F7, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-21BB,
+    U+2212, U+2215, U+F8FF, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Martian Mono";
+  src: url("../assets/fonts/MartianMono-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+  unicode-range: U+00A1, U+00AA-00AB, U+00AF, U+00B8, U+00BB, U+00BF-00D6,
+    U+00D8-00F6, U+00F8-00FF, U+0131, U+0152-0153, U+02B0-02FF;
+}
+
+/* ---------- Variabili ---------- */
+:root {
+  --c-brown: #3a2112;
+  --c-orange: #ff5d00;
+  --c-bg: #fcfcfc;
+  --c-white: #ffffff;
+
+  --font: "Martian Mono", ui-monospace, monospace;
+  --fs: 14px;              /* mobile */
+
+  /* margini laterali per breakpoint */
+  --side: 16px;
+  --logo-left: 16px;
+  --logo-right: 80px;
+  --gif-inset: 140px 16px 20px 16px; /* top right bottom left */
+  --menu-right: 16px;
+}
+@media (min-width: 800px) {
+  :root {
+    --fs: 15px;
+    --side: 20px;
+    --logo-left: 40px;
+    --gif-inset: 140px 70px 20px 40px;
+    --menu-right: 20px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --fs: 16px;
+    --logo-left: 40px;
+    --gif-inset: 140px 90px 70px 70px;
+    --menu-right: 40px;
+  }
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--c-bg);
+  color: var(--c-brown);
+  font-family: var(--font);
+  font-size: var(--fs);
+}
+p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: none; background: none; padding: 0; cursor: pointer; }
+img { display: block; }
+
+/* ---------- Logo ---------- */
+.logo {
+  position: fixed;
+  z-index: 3;
+  top: 40px;
+  left: var(--logo-left);
+  width: calc(100% - var(--logo-left) - var(--logo-right));
+  max-width: 1500px;
+  aspect-ratio: 243 / 53.008;
+}
+.logo img { width: 100%; height: 100%; }
+
+/* ---------- GIF ---------- */
+.hero-gif {
+  position: fixed;
+  z-index: 1;
+  inset: var(--gif-inset);
+}
+.hero-gif img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;   /* mobile: GIF in alto */
+  pointer-events: none;
+}
+@media (min-width: 800px) {
+  .hero-gif img { object-position: center; }
+}
+
+/* ---------- Contenuto principale ---------- */
+.main {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 var(--side);
+}
+.hero {
+  padding-top: 400px;
+  padding-bottom: 20px;
+}
+.testini {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  height: 300px;          /* su mobile il blocco testi scorre internamente */
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+/* Elenchi (statistiche) */
+.elenchi {
+  display: flex;
+  gap: 15px;
+  flex-shrink: 0;
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 1.3;
+  white-space: nowrap;
+  mix-blend-mode: multiply;
+}
+.elenchi__col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Colonna testo + CTA */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+.intro__cta {
+  display: flex;
+  justify-content: center;   /* mobile: pulsante centrato */
+}
+.intro__text {
+  font-weight: 300;
+  line-height: 1.2;
+  mix-blend-mode: multiply;
+}
+
+/* Pulsante INIZIA */
+.btn-inizia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: var(--c-white);
+  box-shadow: inset 0 0 0 1px var(--c-brown);   /* bordo "inside" come in Figma */
+  transition: background-color .3s cubic-bezier(0, 0, .58, 1),
+              box-shadow .3s cubic-bezier(0, 0, .58, 1),
+              color .3s cubic-bezier(0, 0, .58, 1);
+}
+.btn-inizia__label--hover { display: none; }
+.btn-inizia:hover,
+.btn-inizia:focus-visible {
+  background: var(--c-orange);
+  box-shadow: inset 0 0 0 1px var(--c-orange);
+  color: var(--c-bg);
+}
+.btn-inizia:hover .btn-inizia__label--default,
+.btn-inizia:focus-visible .btn-inizia__label--default { display: none; }
+.btn-inizia:hover .btn-inizia__label--hover,
+.btn-inizia:focus-visible .btn-inizia__label--hover { display: inline; }
+
+/* Tablet */
+@media (min-width: 800px) {
+  .testini {
+    flex-direction: row;
+    justify-content: space-between;
+    height: auto;
+    overflow: visible;
+  }
+  .intro { width: 359.79px; flex-shrink: 0; }
+  .intro__cta { justify-content: flex-start; }
+  .intro__text { width: 330.19px; }
+}
+
+/* Desktop */
+@media (min-width: 1280px) {
+  .main { padding: 0 120px 50px 40px; }
+  .intro { gap: 30px; }
+  .intro__text { width: 100%; }
+}
+
+/* ---------- Menu overlay ---------- */
+.menu-overlay {
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: var(--side);
+  right: var(--side);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+  padding: 120px 0 40px;
+  overflow-y: auto;
+}
+.menu-overlay[hidden] { display: none; }
+@media (min-width: 800px) {
+  .menu-overlay {
+    left: auto;
+    right: var(--menu-right);
+    width: 375px;
+  }
+}
+
+.menu-overlay__list {
+  flex: 1 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.menu-overlay__list li + li { margin-top: -20px; }
+
+.menu-item {
+  display: block;
+  height: 132.5px;
+  padding: 30px 16.21px 0 40px;
+  font-size: 16px;
+  line-height: 1.2;
+  background: rgba(255, 255, 255, .4);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--c-brown);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+}
+.menu-item--last {
+  border-bottom: 1px solid var(--c-brown);
+  border-radius: 20px;
+}
+
+.menu-overlay__footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.btn-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  padding: 15px;
+  font-size: 16px;
+  line-height: 1.2;
+  background: var(--c-bg);
+  border: 1px solid var(--c-brown);
+}
+
+.menu-item,
+.btn-box { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.menu-item:hover,
+.menu-item:focus-visible,
+.btn-box:hover,
+.btn-box:focus-visible {
+  background: var(--c-orange);
+  border-color: var(--c-orange);
+  color: var(--c-bg);
+}
+
+/* ---------- Pulsante menu (hamburger) ---------- */
+.menu-btn {
+  position: fixed;
+  z-index: 5;
+  top: 40px;
+  right: var(--menu-right);
+  width: 40px;
+  height: 35px;
+}
+.menu-btn__bar {
+  position: absolute;
+  left: 0;
+  width: 40px;
+  overflow: hidden;
+  pointer-events: none;
+  transition: transform .9s cubic-bezier(.34, 1.56, .64, 1), opacity .4s ease;
+}
+.menu-btn__bar img {
+  position: absolute;
+  left: -13.02%;
+  width: 126.04%;
+  max-width: none;
+}
+/* le tre linee sono ritagli della stessa immagine */
+.menu-btn__bar--top { top: 0;       height: 8.735px; }
+.menu-btn__bar--mid { top: 12.51px; height: 9.379px; }
+.menu-btn__bar--bot { top: 25.67px; height: 9.332px; }
+.menu-btn__bar--top img { top: -234.86%; height: 577.18%; }
+.menu-btn__bar--mid img { top: -83.55%;  height: 537.56%; }
+.menu-btn__bar--bot img { top: -356.27%; height: 540.23%; }
+
+/* stato aperto */
+.menu-btn[aria-expanded="true"] .menu-btn__bar--top { transform: translate(8.9px, .3px); }
+.menu-btn[aria-expanded="true"] .menu-btn__bar--mid { opacity: 0; }
+.menu-btn[aria-expanded="true"] .menu-btn__bar--bot { transform: translate(2.6px, 2.63px); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
