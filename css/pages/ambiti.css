@@ -29,14 +29,15 @@
 .ambiti__list {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  /* icone e miniature poggiano sulla linea di base del testo (fondo delle lettere) */
+  align-items: last baseline;
   align-content: flex-end;
   gap: 25px var(--amb-gap-x);
 }
 
 .ambito__link {
   display: flex;
-  align-items: flex-end;
+  align-items: last baseline;
   gap: var(--amb-link-gap);
 }
 .ambito__icon {
@@ -50,9 +51,10 @@
   line-height: 1;
   white-space: nowrap;
   text-underline-position: from-font;
+  text-decoration-thickness: from-font; /* tratto sottile come in Figma */
 }
 .ambito__link:hover .ambito__word,
-.ambito__link:focus-visible .ambito__word { text-decoration: underline; }
+.ambito__link:focus-visible .ambito__word { text-decoration-line: underline; }
 
 /* Miniature con filtro arancione */
 .thumb {
