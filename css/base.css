@@ -263,7 +263,8 @@ img { display: block; max-width: 100%; }
   width: 40px;
   overflow: hidden;
   pointer-events: none;
-  transition: transform .9s cubic-bezier(.34, 1.56, .64, 1), opacity .4s ease;
+  transform-origin: 0 0; /* come in Figma: rotazione attorno all'angolo in alto a sinistra */
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), opacity .15s ease;
 }
 .menu-btn__bar img { position: absolute; left: -13.02%; width: 126.04%; max-width: none; }
 /* le tre linee sono ritagli della stessa immagine */
@@ -273,9 +274,11 @@ img { display: block; max-width: 100%; }
 .menu-btn__bar--top img { top: -234.86%; height: 577.18%; }
 .menu-btn__bar--mid img { top: -83.55%;  height: 537.56%; }
 .menu-btn__bar--bot img { top: -356.27%; height: 540.23%; }
-.menu-btn[aria-expanded="true"] .menu-btn__bar--top { transform: translate(8.9px, .3px); }
+/* Aperto (variante "Variant2" in Figma): la linea centrale sparisce e le altre due
+   ruotano di ±45° formando una X */
+.menu-btn[aria-expanded="true"] .menu-btn__bar--top { transform: matrix(.70711, .70711, -.70711, .70711, 8.946, .27); }
 .menu-btn[aria-expanded="true"] .menu-btn__bar--mid { opacity: 0; }
-.menu-btn[aria-expanded="true"] .menu-btn__bar--bot { transform: translate(2.6px, 2.63px); }
+.menu-btn[aria-expanded="true"] .menu-btn__bar--bot { transform: matrix(.70711, -.70711, .70711, .70711, 2.558, 2.675); }
 
 /* ---------- Menu overlay ---------- */
 .menu-overlay {
