@@ -217,15 +217,18 @@
       <div class="doc-block">
         <h2 class="t-sub">2.3 Digitalizzazione</h2>
         <p class="quiz-intro">Qui di seguito puoi trovare un breve questionario per intraprendere il percorso di digitalizzazione più adatto alle tue esigenze.</p>
-        <div class="quiz">
-          <h3 class="quiz__title">Prima di iniziare:</h3>
-          <div class="quiz__bubble">
-            <img src="assets/img/figma/2a2e57ac8905d0a0c7f8313de4df8e7e68c8109f.svg" alt="" class="quiz__icon" />
-            <p>Avete mai intrapreso campagne di digitalizzazione del vostro patrimonio culturale?</p>
-          </div>
-          <div class="quiz__answers" data-choice-group>
-            <button type="button" class="quiz__answer" data-choice aria-pressed="false">Si, ho esperienza al riguardo</button>
-            <button type="button" class="quiz__answer" data-choice aria-pressed="false">No, non ho mai avuto occasione</button>
+        <div class="quiz" id="quiz" aria-live="polite">
+          <!-- Contenuto generato da js/quiz.js; questo è il primo passo, visibile anche senza JavaScript -->
+          <div class="quiz__step">
+            <h3 class="quiz__title">Prima di iniziare:</h3>
+            <div class="quiz__bubble">
+              <img src="assets/img/figma/2a2e57ac8905d0a0c7f8313de4df8e7e68c8109f.svg" alt="" class="quiz__icon" />
+              <p>Avete mai intrapreso campagne di digitalizzazione del vostro patrimonio culturale?</p>
+            </div>
+            <div class="quiz__answers">
+              <button type="button" class="quiz__answer">Si, ho esperienza al riguardo</button>
+              <button type="button" class="quiz__answer">No, non ho mai avuto occasione</button>
+            </div>
           </div>
         </div>
       </div>
@@ -233,6 +236,7 @@
     </section>
   </main>
 
+  <script src="js/quiz.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
