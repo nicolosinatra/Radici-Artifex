@@ -130,7 +130,7 @@
         <button type="button" class="close-x" aria-label="Chiudi" data-close="#login-modal"></button>
         <div class="modal__head">
           <p class="modal__title" id="login-title">ARTIFEX</p>
-          <p class="t-body" id="login-text"></p>
+          <p class="t-body t-loose" id="login-text"></p>
         </div>
         <img class="modal__icon" src="assets/img/figma/8e824525f923b5c70afb2e8b5cf83022ff5b2597.svg" alt="" />
         <div class="modal__actions">

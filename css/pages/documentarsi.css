@@ -46,7 +46,7 @@
   font-weight: 500;
   font-size: 16px;
   text-transform: uppercase;
-  line-height: 1.5;
+  line-height: 1.2;
 }
 @media (min-width: 800px) { .urgenza__title { font-size: 20px; } }
 .urgenza__deco {

@@ -98,7 +98,7 @@ body {
   font-family: var(--f-mono);
   font-size: var(--fs-body);
   font-weight: 300;
-  line-height: 1.3;
+  line-height: 1.2; /* come in Figma (120%) */
 }
 h1, h2, h3, h4, p, ul, ol, figure { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
 ul { list-style: none; }
@@ -113,7 +113,8 @@ img { display: block; max-width: 100%; }
 .t-h2 { font-family: var(--f-serif); font-weight: 400; font-size: var(--fs-h2); line-height: 1; }
 .t-h3 { font-family: var(--f-serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1; }
 .t-sub { font-weight: 400; font-size: var(--fs-sub); line-height: 1; }
-.t-body { font-size: var(--fs-body); line-height: 1.3; font-weight: 300; }
+.t-body { font-size: var(--fs-body); line-height: 1.2; font-weight: 300; }
+.t-loose { line-height: 1.3; } /* alcuni paragrafi che in Figma restano al 130% */
 .t-small { font-size: 12px; font-weight: 200; line-height: 1.3; }
 .t-strong { font-weight: 600; }
 .u { text-decoration: underline; text-underline-position: from-font; }
@@ -246,6 +247,19 @@ img { display: block; max-width: 100%; }
   }
   .page-head__num { width: 292.25px; }
   .page-head__text { padding-top: 35px; }
+}
+
+/* Numero testuale (Documentarsi "[2]"): larghezza dal testo e posizioni come in Figma.
+   Messo qui in fondo perché deve vincere sulle larghezze fisse dei numeri-immagine. */
+.page-head__num.page-head__num--text { width: auto; aspect-ratio: auto; margin: -100px 0 -14px calc(-1 * var(--side)); }
+@media (min-width: 800px) {
+  .page-head:has(.page-head__num--text) { align-items: flex-start; }
+  .page-head__num.page-head__num--text { margin: 0 -40px 0 -30px; }
+  .page-head:has(.page-head__num--text) .page-head__text { padding-top: 20px; }
+}
+@media (min-width: 1280px) {
+  .page-head__num.page-head__num--text { margin: 0 -18px 0 -40px; }
+  .page-head:has(.page-head__num--text) .page-head__text { padding-top: 35px; }
 }
 
 /* ---------- Pulsante menu (hamburger) ---------- */
