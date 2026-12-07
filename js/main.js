@@ -73,11 +73,14 @@
       const target = document.querySelector(btn.dataset.expand);
       if (!target) return;
       const open = target.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', String(open));
-      if (btn.dataset.labelOpen) {
-        const label = btn.querySelector('[data-label]') || btn;
-        label.textContent = open ? btn.dataset.labelOpen : btn.dataset.labelClosed;
-      }
+      // aggiorna tutti i pulsanti che controllano lo stesso elemento (es. "Filtri" e "Close")
+      document.querySelectorAll(`[data-expand="${btn.dataset.expand}"]`).forEach((b) => {
+        b.setAttribute('aria-expanded', String(open));
+        if (b.dataset.labelOpen) {
+          const label = b.querySelector('[data-label]') || b;
+          label.textContent = open ? b.dataset.labelOpen : b.dataset.labelClosed;
+        }
+      });
     });
   });
 
@@ -89,6 +92,21 @@
         opt.setAttribute('aria-pressed', 'true');
       });
     });
+  });
+
+  // Filtri (es. Esplorare): più voci selezionabili; "All" esclude le altre e torna attivo se non resta niente
+  document.querySelectorAll('[data-chip-group]').forEach((group) => {
+    const chips = [...group.querySelectorAll('.chip')];
+    const all = group.querySelector('[data-chip="all"]');
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      if (chip === all) {
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === all)));
+        return;
+      }
+      chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true'));
+      const any = chips.some((c) => c !== all && c.getAttribute('aria-pressed') === 'true');
+      if (all) all.setAttribute('aria-pressed', String(!any));
+    }));
   });
 
   // Checkbox visivi
@@ -133,11 +151,14 @@
   modal.querySelector('[data-close]').addEventListener('click', () => { modal.hidden = true; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.hidden = true; });
 
-  triggers.forEach((t) => t.addEventListener('click', (e) => {
+  // Delega: funziona anche per gli elementi aggiunti dopo (es. scheda dettaglio)
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-login]');
+    if (!t) return;
     e.preventDefault();
     e.stopPropagation();
     open(t.dataset.login);
-  }));
+  }, true);
 
   // Pagine che mostrano il popup già all'apertura
   const auto = document.querySelector('[data-login-open]');

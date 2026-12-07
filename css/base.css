@@ -344,7 +344,7 @@ img { display: block; max-width: 100%; }
 /* ---------- Popup (modale) ---------- */
 .modal-backdrop {
   position: fixed;
-  z-index: 90;
+  z-index: 130; /* sopra anche la scheda dettaglio della griglia */
   left: 0; right: 0; bottom: 0;
   top: 115px;
   display: flex;
