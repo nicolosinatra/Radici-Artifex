@@ -1,6 +1,7 @@
 // ARTIFEX — dati degli artefatti della griglia (ricavati dal prototipo Figma).
 // L'ordine segue le schede in esplorare-griglia.html: la scheda n. i usa OPERE[i].
 // "ref" nelle opere correlate = indice della scheda della griglia da aprire (null se non è in griglia).
+// "ambiti" = ambiti creativi usati dai filtri (nomi uguali alle voci del filtro); periodo e fondo si ricavano da "data" e "archivio".
 window.OPERE = [
   {
     "title": "Macchina da calcolo Divisumma 18",
@@ -10,6 +11,9 @@ window.OPERE = [
       "Design del prodotto",
       "Prototipo",
       "CSAC"
+    ],
+    "ambiti": [
+      "Design"
     ],
     "img": "4204f3c19c25a4d064510055508bdf026f20f02e.png",
     "desc": "Divisumma 18 è una calcolatrice elettronica stampante. L'attenzione al gesto, al rapporto con la mano, che coniuga la prospettiva ergonomica con la volontà di creare una metafora formale è ben rappresentata dalla serie di modelli e prototipi raccolti nel fondo che sono testimonianza del gioco di salti di scala, della verifica cromatica e della antropomorfizzazione dell’oggetto ben evidente nelle due maquette in polistirolo bianco in cui la calcolatrice, con due scale molto differenti, è presentata come una mano.",
@@ -92,6 +96,9 @@ window.OPERE = [
       "Manifesti",
       "CSAC"
     ],
+    "ambiti": [
+      "Design"
+    ],
     "img": "f212bc1d41a387305cfae82117c7a37a90a2cffd.png",
     "desc": "Disegno per pera, [1961] matita, china e tempera su cartoncino. La Serie della natura è un progetto che consiste in una serie di serigrafie su textilina ancor oggi in produzione.",
     "autore": "Enzo Mari",
@@ -172,6 +179,9 @@ window.OPERE = [
       "Architettura strutturale",
       "Bozzetti",
       "CSAC"
+    ],
+    "ambiti": [
+      "Architettura"
     ],
     "img": "c78584266c0de6e8d3ea0181be0f503528d20a0a.png",
     "desc": "N. di progetto Nervi e Bartoli [1001] e 479. Il progetto fu prescelto a seguito di un concorso e venne realizzato negli anni 1930-1932 in due fasi di lavoro: la prima fase fu realizzata dalla Società per Costruzioni Ing. Nervi e Nebbiosi, la seconda dalla Società Ingg. Nervi & Bartoli. Lo schema statico è studiato in modo che il baricentro del sistema cada entro i due pilastri, costituenti il telaio portante, per evitare ancoraggi al terreno. La pensilina, che si sviluppa per oltre m 100 di lunghezza, ha uno sbalzo di m 22. Le scale elicoidali di accesso alle gradinate sono costituite da una soletta di cemento armato, larga m 3, a sbalzo su trave a elica, la quale, al fine di ridurre i forti momenti torcenti, è rinforzata da un'altra trave elicoidale che si avvolge in senso inverso. N. Nervi e Bartoli: [1001]. CSAC è in possesso di vari materiali progettuali: schizzi, lucidi, disegni esecutivi, vedute prospettiche. La Fondazione MAXXI possiede materiali fotografici e documentali. Disegni n.1001. Timbro a inchiostro rinvenuto su alcune tavole del progetto con il seguente indirizzo di studio: \"Roma - via Pompeo Magno n. 1\".",
@@ -254,6 +264,9 @@ window.OPERE = [
       "Bozzetti",
       "CSAC"
     ],
+    "ambiti": [
+      "Architettura"
+    ],
     "img": "ebd803750ad26d75f013c3ecf050d12756c5e690.png",
     "desc": "Fa parte dei progetti per il concorso dell'Esposizione Universale E42. Nervi elabora varie soluzioni tra le quali un edificio a pianta circolare (la base ha un diametro di m 100), con al centro una fontana che degrada verso l'esterno con zampilli d'acqua. Nel piano sottostante sono sistemati tutti i servizi e la hall d'ingresso. La struttura è costituita da 6 pilastroni scatolati che contengono all'interno i collegamenti verticali. L'anello superiore è impostato sui 6 pilastroni a quota m 34 dal piano stradale. Le superfici laterali dell'anello sono previste in vetro luminescente. Un'altra soluzione presenta una struttura a elica che sostiene le sale dell'edificio e termina con una vasta terrazza panoramica. Al centro dell'elica è sistemata una colonna alla cui base è prevista una grande fontana. La stele centrale e le superfici laterali dell'elica sono previste in vetro luminescente. Il progetto non è stato realizzato.",
     "autore": "Pier Luigi Nervi, Powell e Moya",
@@ -334,6 +347,9 @@ window.OPERE = [
       "Design del prodotto",
       "Prodotto industriale",
       "CSAC"
+    ],
+    "ambiti": [
+      "Design"
     ],
     "img": "735c6204499f3a73897b51329f8d91d261360dcd.png",
     "desc": "Ricevitore per filodiffusione FD 1101. Produzione Brionvega, 1968 plastica gialla. Il punto di intesa fra arte e design. L'oggetto si pone come raccordo tra produzione industriale e valore di presenza. (Carugati, 2003)",
@@ -416,6 +432,9 @@ window.OPERE = [
       "Bozzetti",
       "CSAC"
     ],
+    "ambiti": [
+      "Architettura"
+    ],
     "img": "47eae3e155378c332299d3c16c5a1e028d8b081e.png",
     "desc": "N. di progetto Studio Nervi: 1391. Progetto commissionato dal presidente della Repubblica della Costa d'Avorio, Félix Houphouët-Boigny, per la costruzione di una cappella da realizzarsi nella zona di Yamoussoukro. Ruolo fondamentale è stato quello di Mario Nervi che ha collaborato alla fase esecutiva del progetto e ha seguito le varie fasi di cantiere. La struttura è costituita da una serie di telai in cemento armato paralleli, al cui interno sono inserite vetrate artistiche. La copertura è a elementi prefabbricati triangolari in ferrocemento.",
     "autore": "Antonio e Pier Luigi Nervi",
@@ -496,6 +515,9 @@ window.OPERE = [
       "Design del prodotto",
       "Bozzetti",
       "CSAC"
+    ],
+    "ambiti": [
+      "Design"
     ],
     "img": "fb0cdca1aaf82b84f7aaf4c12118093ae01d34c7.png",
     "desc": "Dettaglio del giradischi radiofonografo stereofonico rr126 di achille & pier giacomo castiglioni, [1965] stampa fotografica b/n su carta al bromuro d’argento montate su cartoncino",
@@ -578,6 +600,9 @@ window.OPERE = [
       "Bozzetti",
       "CSAC"
     ],
+    "ambiti": [
+      "Design"
+    ],
     "img": "ad5fef3303778efa685d4c4bbf85529cfc7a75f1.png",
     "desc": "Parentesi è una lampada a luce diretta. Il movimento verticale del corpo illuminante è ottenuto mediante lo scorrimento di un tubolare di acciaio sagomato, verniciato a liquido o nichelato, su un cavetto di acciaio teso tra il plafone e il pavimento (lunghezza utile 4000 mm). La testa dell’apparecchio, oggetto di numerosi studi, è in elastomero stampato ad iniezione di colore nero all’interno della quale è alloggiato l’interruttore dell’apparecchio.",
     "autore": "Achille & Pier Giacomo Castiglioni",
@@ -658,6 +683,10 @@ window.OPERE = [
       "Design Grafico",
       "Riviste",
       "CSAC"
+    ],
+    "ambiti": [
+      "Design",
+      "Editoria"
     ],
     "img": "c19e8320816841f321535cecafecaf853ee94e37.png",
     "desc": "Immagine di copertina di “Casabella”, n. 367, 1972. fa parte di \"archivio morto\", album n.5, foglio n.17. Il gorilla in copertina del fascicolo n. 367 (1972) di “Casabella” rappresenta la dimensione eversiva e primordiale del movimento radicale.",
@@ -740,6 +769,9 @@ window.OPERE = [
       "Disegni",
       "CSAC"
     ],
+    "ambiti": [
+      "Design"
+    ],
     "img": "163a6b957acba6804fb5b157302a188a2c63e176.png",
     "desc": "La prima elaborazione di questo gioco risale al 1957 quando il Centro Studi e Progetti de La Rinascente chiede a Mari di progettare un gioco. Il progetto viene quindi ripreso con Danese che lo mette in produzione nel 1959 e che nel 1969 decide di realizzare una nuova serie sostituendo il legno con la tecnica dello stampaggio in resina espansa per ridurre gli elevati costi di produzione della versione in legno.",
     "autore": "Enzo Mari",
@@ -813,17 +845,19 @@ window.OPERE = [
     ]
   },
   {
-    "title": "La cartolina presenta la veduta di una parte del Giardino ducale nella quale si trova il Padiglione delle poste, telegrafi, telefoni e privative. L'edificio è in legno bianco ed è circondato da una serie di alberi che popolano il prato antistante. La struttura provvisoria presenta elementi decorativi che si ispirano all'architettura Liberty come si evince dai capitelli dei pilastri angolari in ferro battutto e dagli stipiti della porta principale. Al di sopra dell'ingresso è collocata un'insegna rettangolare sulla quale svetta la scritta \"Poste - Telegrafi - Telefoni - Privative\" entro due stemmi crociati.",
+    "title": "Esposizione di Parma 1913",
     "hover": "La cartolina presenta la veduta di una parte del Giardino ducale nella quale si trova il Padiglione delle poste, telegrafi, telefoni e privative.",
     "tags": [
       "Cartoline primo Centenario verdiano",
       "Architettura monumentale",
       "Cartoline",
-      "Fondazione Cariparma",
-      "Esposizione di Parma 1913"
+      "Fondazione Cariparma"
+    ],
+    "ambiti": [
+      "Architettura"
     ],
     "img": "7ae1b4131bc09e38b67bc4a11863d26796ad92b9.png",
-    "desc": "Nel padiglione è possibile recarsi per spedire lettere e cartoline dotate di un annullo speciale e acquistare tabacchi. In secondo piano troviamo un secondo edificio in legno bianco costruito sul modello di un tempio greco di ordine dorico, padiglione della Società cementi di Borgo Val di Taro che propone manufatti da giardino.",
+    "desc": "La cartolina presenta la veduta di una parte del Giardino ducale nella quale si trova il Padiglione delle poste, telegrafi, telefoni e privative. L'edificio è in legno bianco ed è circondato da una serie di alberi che popolano il prato antistante. La struttura provvisoria presenta elementi decorativi che si ispirano all'architettura Liberty come si evince dai capitelli dei pilastri angolari in ferro battutto e dagli stipiti della porta principale. Al di sopra dell'ingresso è collocata un'insegna rettangolare sulla quale svetta la scritta \"Poste - Telegrafi - Telefoni - Privative\" entro due stemmi crociati.\n\nNel padiglione è possibile recarsi per spedire lettere e cartoline dotate di un annullo speciale e acquistare tabacchi. In secondo piano troviamo un secondo edificio in legno bianco costruito sul modello di un tempio greco di ordine dorico, padiglione della Società cementi di Borgo Val di Taro che propone manufatti da giardino.",
     "autore": "Antonio e Pier Luigi Nervi",
     "data": "1913",
     "archivio": "Cartoline del primo Centenario verdiano",
@@ -902,6 +936,9 @@ window.OPERE = [
       "Architettura strutturale",
       "Bozzetti",
       "CSAC"
+    ],
+    "ambiti": [
+      "Architettura"
     ],
     "img": "e8ff81ec1cfa087c31f87012728e168130ddc983.png",
     "desc": "Fotografia di un modello architettonico che mostra parte di un nuovo edificio progettato per il Pitt Rivers Museum, ideato da Pier Luigi Nervi e Powell e Moya, che avrebbe dovuto essere costruito in un sito vicino a Banbury Road, Oxford, ma che in seguito fu abbandonato.",
@@ -984,6 +1021,9 @@ window.OPERE = [
       "Prototipi",
       "Pitt Rivers Museum"
     ],
+    "ambiti": [
+      "Architettura"
+    ],
     "img": "4597c052264e347b4ea849c6704cc7eaf0a59e04.png",
     "desc": "Fotografia di un modello architettonico che mostra parte di un nuovo edificio progettato per il Pitt Rivers Museum, ideato da Pier Luigi Nervi e Powell e Moya, che avrebbe dovuto essere costruito in un sito vicino a Banbury Road, Oxford, ma che in seguito fu abbandonato.",
     "autore": "Pier Luigi Nervi, Powell e Moya",
@@ -1064,6 +1104,9 @@ window.OPERE = [
       "Architettura strutturale",
       "Disegni",
       "CSAC"
+    ],
+    "ambiti": [
+      "Architettura"
     ],
     "img": "f9ceb5785af12626a8c64f482e0f82e3da5ef2f7.png",
     "desc": "Progetto 1225 dello Studio Nervi per l’Università di Oxford: edificio circolare a due piani con solai isostatici e grande cupola reticolare per il Pitt Rivers Museum.",
@@ -1146,6 +1189,9 @@ window.OPERE = [
       "Disegni",
       "CSAC"
     ],
+    "ambiti": [
+      "Design"
+    ],
     "img": "062bcebcf05a537911fbe3c81f9f9459c0c7ddcf.png",
     "desc": "Disegno per una lastra del gioco Il gioco delle favole, [1957-1965] matita e tempera su cartoncino con annotazioni autografe. Gioco didattico in produzione con Danese. Il gioco è formato da tavole a incastro illustrate da animali, piante e oggetti, da comporre e scomporre inventando infiniti racconti. Nelle immagini Enzo Mari lavora sulla riduzione dei dettagli per arrivare a una silhouette essenziale.",
     "autore": "Pier Luigi Nervi",
@@ -1226,6 +1272,9 @@ window.OPERE = [
       "Design del prodotto",
       "Bozzetti",
       "CSAC"
+    ],
+    "ambiti": [
+      "Design"
     ],
     "img": "20d964f591d70363358a23ed2eeb58fb1f9de53b.png",
     "desc": "Menghi riesce a declinare l'utilizzo di un nuovo materiale plastico industriale per l'estetica degli oggetti domestici. Fianco, prospetto, vista dall’alto e vista da sotto, sezione aa, sezione bb, scala 1:1, china e matita su lucido, 625 x 900 mm",

@@ -66,6 +66,13 @@
 @media (min-width: 800px) { .search input { width: 217px; } }
 .search input::placeholder { color: var(--c-brown); opacity: .5; }
 .search input:focus { outline: none; }
+.search input::-webkit-search-cancel-button { /* "x" per cancellare, arancione al posto del blu del browser */
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 1l10 10M11 1L1 11' stroke='%23ff5d00' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .search:focus-within { outline: 2px solid var(--c-orange); outline-offset: 1px; }
 
 /* Filtri aperti: "Filtri" sparisce e la ricerca occupa tutta la larghezza (si chiude con "Close") */
@@ -143,7 +150,9 @@
 .view-switch:hover { background: var(--c-orange); border-color: var(--c-orange); color: var(--c-bg); }
 
 /* ---------- Griglia ---------- */
-.griglia { padding: var(--grid-top) 40px 100px; }
+.griglia { padding: max(var(--grid-top), var(--bar-h, 0px)) 40px 100px; } /* --bar-h: altezza della barra, da js/esplorare.js */
+.griglia .opera[hidden], .griglia__vuota[hidden] { display: none; }
+.griglia__vuota { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 10px; }
 .griglia__cols { columns: 1; column-gap: 20px; }
 .griglia__col { display: contents; }          /* mobile/tablet: le schede scorrono in colonne */
 @media (min-width: 800px)  { .griglia__cols { columns: 2; } }
@@ -165,13 +174,27 @@
 .opera__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .opera__img--crop { inset: auto; max-width: none; object-fit: fill; }
 .opera__tags { display: flex; flex-wrap: wrap; gap: 5px 10px; }
+/* Etichette = filtri */
+.opera__tags > li { display: flex; }
+.opera__tags .pill { transition: color .15s, background-color .15s, border-color .15s; }
+.opera__tags .pill[aria-pressed="true"] { background: var(--c-orange); border-color: var(--c-orange); color: var(--c-bg); }
+@media (hover: hover) {
+  .opera__tags .pill[aria-pressed="false"]:hover { border-color: var(--c-orange); color: var(--c-orange); }
+}
+.griglia__etichette { padding: 10px 0 20px; }
+.griglia__etichette .pill { white-space: normal; text-align: left; } /* titoli lunghi su mobile */
+.griglia__etichette[hidden] { display: none; }
+.pill__x { position: relative; flex: none; width: 9px; height: 9px; margin-left: 8px; }
+.pill__x::before, .pill__x::after { content: ""; position: absolute; top: 4px; left: -1px; width: 11px; height: 1px; background: currentColor; transform: rotate(45deg); }
+.pill__x::after { transform: rotate(-45deg); }
 
 /* Hover: la scheda diventa cliccabile e mostra la descrizione (variante "Variant2" in Figma) */
 .griglia .opera { cursor: pointer; }
 .griglia .opera:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 4px; }
 .opera__desc { display: none; font-weight: 300; line-height: 1.2; white-space: pre-line; }
 .opera:hover .opera__desc,
-.opera:focus-within .opera__desc { display: block; }
+.opera:focus-visible .opera__desc,
+.opera:has(:focus-visible) .opera__desc { display: block; } /* solo da tastiera: dopo un clic non resta aperta */
 
 /* L'immagine è ritagliata da un contenitore interno, così il menu raccolta può uscire dai bordi */
 .griglia .opera__media { overflow: visible; }
@@ -285,7 +308,7 @@ html.scheda-aperta { overflow: hidden; }
 .scheda__info { display: flex; flex-direction: column; gap: 15px; }
 .scheda__text { display: flex; flex-direction: column; gap: 10px; }
 .scheda__title { font-size: var(--fs-h2-mono, 24px); font-weight: 400; line-height: 1; }
-.scheda__desc { font-weight: 300; line-height: 1.2; }
+.scheda__desc { font-weight: 300; line-height: 1.2; white-space: pre-line; }
 .scheda__meta { display: flex; flex-direction: column; gap: 15px; }
 .scheda__row {
   display: flex;
@@ -305,10 +328,11 @@ html.scheda-aperta { overflow: hidden; }
 .scheda__group { display: flex; flex-direction: column; gap: 10px; padding-top: 25px; }
 .scheda__group--simili { padding-top: 50px; }
 .scheda__group-title { font-weight: 300; line-height: 1.2; }
-.scheda__group-title a:hover { color: var(--c-orange); }
+.scheda__group-title button:hover { color: var(--c-orange); }
 .scheda__rels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 10px; align-items: start; }
 @media (min-width: 600px) { .scheda__rels { grid-template-columns: repeat(3, 1fr); } }
 .scheda__rel { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.scheda__rel-img { display: block; width: 100%; }
 .scheda__rel img { width: 100%; height: auto; display: block; }
 
 /* ---------- Mappa ---------- */

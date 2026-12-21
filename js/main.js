@@ -98,14 +98,17 @@
   document.querySelectorAll('[data-chip-group]').forEach((group) => {
     const chips = [...group.querySelectorAll('.chip')];
     const all = group.querySelector('[data-chip="all"]');
+    const notify = () => group.dispatchEvent(new CustomEvent('chipchange', { bubbles: true }));
     chips.forEach((chip) => chip.addEventListener('click', () => {
       if (chip === all) {
         chips.forEach((c) => c.setAttribute('aria-pressed', String(c === all)));
+        notify();
         return;
       }
       chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true'));
       const any = chips.some((c) => c !== all && c.getAttribute('aria-pressed') === 'true');
       if (all) all.setAttribute('aria-pressed', String(!any));
+      notify();
     }));
   });
 
