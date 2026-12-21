@@ -2,26 +2,31 @@
    Ambiti — elenco degli ambiti creativi con icone e miniature
    ========================================================================== */
 :root {
-  --amb-h: 35px;        /* altezza icone e miniature: 35 / 45 / 70 */
-  --amb-word: 24px;     /* parola: 24 / 70 / 85 */
-  --amb-gap-x: 10px;    /* 10 / 20 / 40 */
-  --amb-link-gap: 10px; /* 10 / 20 / 20 */
-  --amb-pad-r: 50px;    /* 50 / 70 / 90 */
+  /* Telefono: misure in % della larghezza utile (cqw), scelte perché ogni riga la riempia quasi tutta;
+     lo spazio che avanza si distribuisce tra gli elementi (justify-content), così si arriva ai due margini */
+  --amb-h: 12cqw;         /* altezza icone e miniature: 45 / 70 da tablet */
+  --amb-word: 9cqw;       /* parola: 70 / 85 */
+  --amb-gap-x: 2.2cqw;    /* spazio minimo: 20 / 40 */
+  --amb-link-gap: 2.2cqw; /* 20 / 20 */
+  --amb-pad-r: var(--side); /* 70 / 90 */
 }
+:root:lang(en) { --amb-h: 10.3cqw; --amb-word: 8.8cqw; } /* le parole inglesi hanno altre lunghezze */
 @media (min-width: 800px) {
-  :root { --amb-h: 45px; --amb-word: 70px; --amb-gap-x: 20px; --amb-link-gap: 20px; --amb-pad-r: 70px; }
+  :root, :root:lang(en) { --amb-h: 45px; --amb-word: 70px; --amb-gap-x: 20px; --amb-link-gap: 20px; --amb-pad-r: 70px; }
 }
 @media (min-width: 1280px) {
-  :root { --amb-h: 70px; --amb-word: 85px; --amb-gap-x: 40px; --amb-pad-r: 90px; }
+  :root, :root:lang(en) { --amb-h: 70px; --amb-word: 85px; --amb-gap-x: 40px; --amb-pad-r: 90px; }
 }
 
 .ambiti {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: max(100dvh, 700px);
+  min-height: 100dvh;
   padding: 150px var(--amb-pad-r) 40px var(--side);
 }
+@media (max-width: 799.98px) { .ambiti { container-type: inline-size; } }
+@media (min-width: 800px) { .ambiti { min-height: max(100dvh, 700px); } }
 @media (min-width: 1280px) {
   .ambiti { padding: 150px calc(var(--amb-pad-r) + 20px) 60px 60px; }
 }
@@ -32,7 +37,11 @@
   /* icone e miniature poggiano sulla linea di base del testo (fondo delle lettere) */
   align-items: last baseline;
   align-content: flex-end;
-  gap: 25px var(--amb-gap-x);
+  justify-content: space-between;
+  gap: clamp(16px, 3.5dvh, 32px) var(--amb-gap-x);
+}
+@media (min-width: 800px) {
+  .ambiti__list { justify-content: flex-start; gap: 25px var(--amb-gap-x); }
 }
 
 .ambito__link {
