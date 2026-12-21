@@ -213,13 +213,17 @@
   // simili: etichette in comune (esclusa quella dell'ente, l'ultima), poi stesso ambito
   const moreSimili = (o, i) => more(i, o.simili, (p) =>
     2 * p.tags.slice(0, -1).filter((t) => hasTag(o.tags, t)).length + p.ambiti.filter((a) => o.ambiti.includes(a)).length).slice(0, MAX_SIMILI);
-  // stesso archivio: prima lo stesso fondo, poi lo stesso ente (ultima etichetta, es. CSAC: il campo "ente" non è scritto in modo uniforme)
-  const moreArchivio = (o, i) => more(i, o.stessoArchivio, (p) => (norm(p.archivio) === norm(o.archivio) ? 2 : 0) + (sameTag(p.tags[p.tags.length - 1], o.tags[o.tags.length - 1]) ? 1 : 0));
+  // stesso archivio: prima lo stesso fondo, poi lo stesso ente (ultima etichetta, es. CSAC: il campo "ente"
+  // non è scritto in modo uniforme). A parità, vengono prima le opere indicate in stessoArchivio.
+  const sameArchive = (o, i) => more(i, [], (p) => {
+    const base = (norm(p.archivio) === norm(o.archivio) ? 2 : 0) + (sameTag(p.tags[p.tags.length - 1], o.tags[o.tags.length - 1]) ? 1 : 0);
+    return base && base + (o.stessoArchivio.some((r) => r.ref === OPERE.indexOf(p)) ? 0.5 : 0);
+  });
 
   // "Espandi": chiude la scheda e mostra in griglia le opere elencate più le altre collegate
   const GROUPS = {
     simili: { label: 'Simili a', list: (o) => o.simili, more: moreSimili },
-    archivio: { label: 'Stesso archivio di', list: (o) => o.stessoArchivio, more: moreArchivio },
+    archivio: { label: 'Stesso archivio di', list: () => [], more: sameArchive },
   };
   function showRelated(i, kind) {
     const g = GROUPS[kind];
@@ -230,6 +234,7 @@
   }
 
   function group(title, kind, list, i, cls = '') {
+    if (!list.length) return '';                           // nessun'altra opera: il gruppo non compare
     return `<section class="scheda__group${cls}">
         <h3 class="scheda__group-title">${title} - <button type="button" class="u" data-espandi="${kind}" data-opera="${i}" aria-label="Espandi: ${title}">Espandi &gt;</button></h3>
         <div class="scheda__rels">${related(list)}</div>
@@ -259,7 +264,7 @@
         </dl>
       </div>
       ${group('Risultati simili', 'simili', o.simili, i, ' scheda__group--simili')}
-      ${group('Appartenenti allo stesso archivio', 'archivio', o.stessoArchivio, i)}`;
+      ${group('Appartenenti allo stesso archivio', 'archivio', sameArchive(o, i).slice(0, 3), i)}`;
   }
 
   function openScheda(i) {
