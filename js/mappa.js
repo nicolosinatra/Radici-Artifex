@@ -38,9 +38,9 @@
     fitBoundsOptions: { padding: { top: bar.offsetHeight, bottom: 0, left: 0, right: 0 } },
     dragRotate: false,
     pitchWithRotate: false,
+    attributionControl: false,                             // di Mapbox resta visibile solo il logo
   });
   map.touchZoomRotate.disableRotation();
-  map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'bottom-left');
   map.on('style.load', () => {
     if (map.getLayer(STYLE_ICONS)) map.setLayoutProperty(STYLE_ICONS, 'visibility', 'none');
     REGIONS.forEach((id) => { if (map.getLayer(id)) map.setLayerZoomRange(id, REGIONS_FROM, 24); });
