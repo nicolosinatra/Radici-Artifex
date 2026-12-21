@@ -12,7 +12,7 @@
   :root { --home-gif-inset: 140px 90px 70px 70px; }
 }
 
-body.home { overflow: hidden; }
+@media (min-width: 800px) { body.home { overflow: hidden; } }
 
 /* Logo grande */
 .home-logo {
@@ -23,6 +23,10 @@ body.home { overflow: hidden; }
   width: calc(100% - var(--home-logo-left) - 80px);
   max-width: 1200px; /* in Figma era 1500px */
   aspect-ratio: 243 / 53.008;
+}
+/* mobile: i contenuti che scorrono passano dietro alla scritta senza sovrapporsi */
+@media (max-width: 799.98px) {
+  .home-logo::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; top: 0; height: 120px; background: var(--c-bg); pointer-events: none; }
 }
 .home-logo img { width: 100%; height: 100%; }
 
@@ -39,21 +43,19 @@ body.home { overflow: hidden; }
 
 /* Contenuto */
 .home-main {
-  position: fixed;
+  position: relative;     /* mobile: scorre tutta la pagina, sopra la GIF; GIF e scritta restano ferme */
   z-index: 2;
-  inset: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
   padding: 0 var(--side);
 }
-.hero { padding-top: 400px; padding-bottom: 20px; }
+@media (min-width: 800px) {
+  .home-main { position: fixed; inset: 0; overflow-x: hidden; overflow-y: auto; }
+}
+.hero { padding-top: 400px; padding-bottom: 60px; }
+@media (min-width: 800px) { .hero { padding-bottom: 20px; } }
 .testini {
   display: flex;
   flex-direction: column;
   gap: 50px;
-  height: 300px;          /* su mobile il blocco testi scorre internamente */
-  overflow-x: clip;
-  overflow-y: auto;
 }
 
 /* Statistiche */
@@ -103,8 +105,6 @@ body.home { overflow: hidden; }
   .testini {
     flex-direction: row;
     justify-content: space-between;
-    height: auto;
-    overflow: visible;
   }
   .intro { width: 359.79px; flex-shrink: 0; }
   .intro__cta { justify-content: flex-start; }
