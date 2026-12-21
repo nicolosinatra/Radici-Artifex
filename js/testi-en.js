@@ -47,6 +47,7 @@ window.TESTI_EN = {
   "Grazie!": "Thank you!",
   "Controlla la tua casella postale per verificare la mail": "Check your inbox to verify your email",
   "Chiudi": "Close",
+  "Non avvisarmi più": "Don’t show this again",
   "Esplorare": "Explore",
   "In questa sezione puoi cercare ispirazione consultando gli artefatti digitalizzati dei patrimoni culturali creativi contenuti in Artifex, raggruppati per ambito e tipologia.": "In this section you can look for inspiration by browsing the digitised artefacts of the creative cultural heritage held in Artifex, grouped by field and type.",
   "Bacheca — ARTIFEX": "Board — ARTIFEX",

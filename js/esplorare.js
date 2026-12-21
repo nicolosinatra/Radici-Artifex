@@ -328,7 +328,8 @@
   window.ESPLORARE = { apri: openScheda, visibili: () => shown }; // usato da js/mappa.js
 
   // ---------- Presentazione della sezione ----------
-  // Come in Figma, si apre entrando in Esplorare (griglia o mappa); una volta chiusa non torna più per tutta la visita.
+  // Come in Figma, si apre ogni volta che si entra in Esplorare (griglia o mappa). Con "Non avvisarmi più" spuntato non torna
+  // per il resto della visita; riaprendo il sito ricompare.
   // Non compare a chi arriva da un link a un artefatto o a una ricerca, che coprirebbe.
   const VISTA = 'artifex.presentazione';
   let vista = false;
@@ -343,6 +344,7 @@
           <div class="intro__testo">
             <h2 class="t-h1" id="intro-titolo">Esplorare</h2>
             <p class="t-body">In questa sezione puoi cercare ispirazione consultando gli artefatti digitalizzati dei patrimoni culturali creativi contenuti in Artifex, raggruppati per ambito e tipologia.</p>
+            <label class="intro__basta"><input type="checkbox" /><span>Non avvisarmi più</span></label>
           </div>
         </section>
       </div>`);
@@ -350,12 +352,14 @@
     // la X usa le linee del menu, inserite da js/main.js
     document.addEventListener('DOMContentLoaded', () => { intro.querySelector('.x-disegnata').innerHTML = document.getElementById('menu-btn').innerHTML; });
     const chiudi = () => {
-      try { sessionStorage.setItem(VISTA, '1'); } catch { /* tornerà alla prossima pagina */ }
       document.removeEventListener('click', fuori, true);
       document.removeEventListener('keydown', esc27, true);
       intro.classList.add('is-chiusa');
       setTimeout(() => intro.remove(), 250);
     };
+    intro.querySelector('.intro__basta input').addEventListener('change', (e) => {
+      try { if (e.target.checked) sessionStorage.setItem(VISTA, '1'); else sessionStorage.removeItem(VISTA); } catch { /* memoria bloccata: tornerà */ }
+    });
     const fuori = (e) => { if (!e.target.closest('.intro__box') || e.target.closest('.close-x')) chiudi(); }; // il clic fuori fa anche ciò che deve
     const esc27 = (e) => { if (e.key === 'Escape') chiudi(); };
     document.addEventListener('click', fuori, true);

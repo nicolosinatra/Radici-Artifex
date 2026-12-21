@@ -69,6 +69,7 @@
   mix-blend-mode: multiply;
 }
 .elenchi__col { display: flex; flex-direction: column; gap: 2px; }
+@media (max-width: 389.98px) { .elenchi { gap: 6px; font-size: 13px; font-stretch: 80%; } } /* schermi stretti: i valori restano nei margini */
 
 /* Colonna testo + CTA */
 .intro { display: flex; flex-direction: column; gap: 50px; }
@@ -112,4 +113,19 @@
   .home-main { padding: 0 120px 50px 40px; }
   .intro { gap: 30px; }
   .intro__text { width: 100%; }
+}
+
+/* ---------- Telefono: dati, testo e "INIZIA" stanno in una schermata, senza scorrere ---------- */
+/* Il blocco è appoggiato in basso; svh = altezza visibile con le barre del browser aperte. */
+@media (max-width: 799.98px) {
+  .home-main { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero { padding: 110px 0 25px; }
+  .testini, .intro { gap: 25px; }
+}
+/* schermi bassi: testi un po' più piccoli */
+@media (max-width: 799.98px) and (max-height: 640px) {
+  .hero { padding: 100px 0 15px; }
+  .testini, .intro { gap: 15px; }
+  .elenchi, .intro__text { font-size: 12px; }
+  .btn-inizia { padding: 12px 15px; }
 }

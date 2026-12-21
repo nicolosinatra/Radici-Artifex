@@ -389,6 +389,10 @@ html.scheda-aperta { overflow: hidden; }
 }
 .intro__num { flex: none; font-family: var(--f-serif); font-size: 130px; line-height: 1.1; white-space: nowrap; }
 .intro__testo { display: flex; flex-direction: column; gap: 24px; padding-left: 20px; }
+.intro__basta { align-self: flex-start; display: flex; align-items: center; gap: 10px; margin: -10px 0; padding: 10px 0; font-size: 14px; line-height: 1; cursor: pointer; }
+.intro__basta input { appearance: none; -webkit-appearance: none; flex: none; width: 1em; height: 1em; margin: 0; border: 1px solid var(--c-orange); border-radius: 0; background: none; font-size: inherit; cursor: pointer; transition: background-color .15s; }
+.intro__basta input:checked { background: var(--c-orange); }
+.intro__basta input:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 2px; }
 .intro .close-x { top: 22px; right: 23px; }
 @media (min-width: 800px) {
   .intro { top: 200px; left: 40px; right: 40px; }
