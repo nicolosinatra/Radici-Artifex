@@ -163,10 +163,11 @@
     <div class="modal-backdrop modal-backdrop--chiaro" id="raccolta-modal" hidden></div>`);
   const login = document.getElementById('login-modal');
   const box = login.querySelector('.modal');
-  const X = '<button type="button" class="close-x" aria-label="Chiudi" data-chiudi></button>';
+  // la X usa le linee del menu, inserite da js/main.js
+  const X = () => `<button type="button" class="close-x" aria-label="Chiudi" data-chiudi><span class="x-disegnata">${document.getElementById('menu-btn').innerHTML}</span></button>`;
 
   const PASSI = {
-    ciao: (msg) => `${X}
+    ciao: (msg) => `${X()}
       <div class="modal__head">
         <p class="modal__title" id="login-title">ARTIFEX</p>
         <p class="t-body t-loose" id="login-text">${esc(msg)}</p>
@@ -176,14 +177,14 @@
         <button type="button" class="btn btn--block" data-passo="accedi">Accedi</button>
         <a href="autenticazione.html" class="btn btn--primary btn--block" data-registrati>Registrati</a>
       </div>`,
-    accedi: () => `${X}
+    accedi: () => `${X()}
       <div class="modal__head modal__head--icona">${MARCHIO}
         <p class="modal__title" id="login-title">Bentornat* in ARTIFEX</p>
         <p class="t-body t-loose">Inserisci le tue credenziali</p>
       </div>
       <div class="modal__campi">${campo('Email', 'mario.rossi@gmail.com')}${campo('Password', '**********')}</div>
       <button type="button" class="btn btn--primary" data-continua>Continua &gt;</button>`,
-    dispiace: () => `${X}
+    dispiace: () => `${X()}
       <div class="modal__head modal__head--icona">${MARCHIO}
         <p class="modal__title" id="login-title">Ci Dispiace!</p>
         <p class="t-body t-loose">Non risulta nessun account con queste credenziali, per poter accedere è necessario prima registrarsi</p>

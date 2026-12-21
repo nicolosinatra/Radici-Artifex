@@ -6,8 +6,8 @@
 // Al cambio parte l'evento "linguacambiata" su document.
 (function () {
   const EN = window.TESTI_EN || {};
-  // Voci che nel prototipo sono in inglese anche nella versione italiana
-  const IT = { All: 'Tutti', Close: 'Chiudi', Map: 'Mappa', Grid: 'Griglia', Search: 'Cerca', PROFILE: 'PROFILO', 'Language :': 'Lingua :' };
+  // Voci scritte in inglese nelle pagine, da tradurre in italiano ("Map" e "Grid" restano sempre in inglese)
+  const IT = { All: 'Tutti', Close: 'Chiudi', Search: 'Cerca', PROFILE: 'PROFILO', 'Language :': 'Lingua :' };
   const GIORNI = { lunedì: 'Monday', martedì: 'Tuesday', mercoledì: 'Wednesday', giovedì: 'Thursday', venerdì: 'Friday', sabato: 'Saturday', domenica: 'Sunday' };
   const MESI = { gennaio: 'January', febbraio: 'February', marzo: 'March', aprile: 'April', maggio: 'May', giugno: 'June', luglio: 'July', agosto: 'August', settembre: 'September', ottobre: 'October', novembre: 'November', dicembre: 'December' };
   const artefatti = (n) => `${n} artefact${n === '1' ? '' : 's'}`;

@@ -290,9 +290,9 @@ img { display: block; max-width: 100%; }
 .menu-btn__bar--bot img { top: -356.27%; height: 540.23%; }
 /* Aperto (variante "Variant2" in Figma): la linea centrale sparisce e le altre due
    ruotano di ±45° formando una X */
-.menu-btn[aria-expanded="true"] .menu-btn__bar--top { transform: matrix(.70711, .70711, -.70711, .70711, 8.946, .27); }
-.menu-btn[aria-expanded="true"] .menu-btn__bar--mid { opacity: 0; }
-.menu-btn[aria-expanded="true"] .menu-btn__bar--bot { transform: matrix(.70711, -.70711, .70711, .70711, 2.558, 2.675); }
+:is(.menu-btn[aria-expanded="true"], .x-disegnata) .menu-btn__bar--top { transform: matrix(.70711, .70711, -.70711, .70711, 8.946, .27); }
+:is(.menu-btn[aria-expanded="true"], .x-disegnata) .menu-btn__bar--mid { opacity: 0; }
+:is(.menu-btn[aria-expanded="true"], .x-disegnata) .menu-btn__bar--bot { transform: matrix(.70711, -.70711, .70711, .70711, 2.558, 2.675); }
 
 /* ---------- Menu overlay ---------- */
 .menu-overlay {
@@ -404,27 +404,10 @@ img { display: block; max-width: 100%; }
 }
 .modal__actions { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 
-/* X di chiusura arancione */
-.close-x {
-  position: absolute;
-  top: 30px;
-  right: 40px;
-  width: 30px;
-  height: 30px;
-}
-.close-x::before, .close-x::after {
-  content: "";
-  position: absolute;
-  left: -2px; right: -2px;
-  top: 50%;
-  height: 4px;
-  margin-top: -2px;
-  border-radius: 4px;
-  background: var(--c-orange);
-  transform: rotate(45deg);
-}
-.close-x::after { transform: rotate(-45deg); }
-.close-x:hover::before, .close-x:hover::after { background: var(--c-brown); }
+/* X di chiusura disegnata a mano: le linee del menu, in un riquadro di 30px (popup di accesso, card della mappa) */
+.x-disegnata { position: absolute; left: -2.5px; top: -.5px; width: 40px; height: 35px; transform: scale(.88); transform-origin: 0 0; }
+.close-x { position: absolute; top: 28px; right: 38px; width: 30px; height: 30px; } /* più i 2px di bordo: 30 e 40 come in Figma */
+.close-x .x-disegnata { left: -5.5px; top: -2.6px; transform: none; }  /* nel popup è a grandezza intera */
 
 /* ---------- Ricerca ---------- */
 .search {

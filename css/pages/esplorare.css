@@ -287,10 +287,6 @@ html.scheda-aperta { overflow: hidden; }
 .anteprima:focus { outline: none; }
 .anteprima > * { flex: none; }
 .anteprima__chiudi { position: relative; align-self: flex-end; width: 30px; height: 30px; margin-bottom: 10px; }
-.anteprima__chiudi > span { position: absolute; left: -2.5px; top: -.5px; width: 40px; height: 35px; transform: scale(.88); transform-origin: 0 0; } /* la X del menu, a 30px */
-.anteprima__chiudi .menu-btn__bar--top { transform: matrix(.70711, .70711, -.70711, .70711, 8.946, .27); }
-.anteprima__chiudi .menu-btn__bar--mid { opacity: 0; }
-.anteprima__chiudi .menu-btn__bar--bot { transform: matrix(.70711, -.70711, .70711, .70711, 2.558, 2.675); }
 /* immagine intera, nelle sue proporzioni (--r); si rimpicciolisce se lo schermo è basso, così la card resta visibile tutta */
 .anteprima__img { position: relative; width: min(100%, max(170px, 100dvh - var(--bar-h, 160px) - 290px) * (var(--r))); aspect-ratio: var(--r); overflow: hidden; }
 .anteprima__img > img { width: 100%; height: 100%; }

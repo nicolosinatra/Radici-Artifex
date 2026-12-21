@@ -196,7 +196,7 @@
     home = before;                                         // passando da un'icona all'altra si torna al punto iniziale
     const o = OPERE[i];
     card.innerHTML = `
-      <button type="button" class="anteprima__chiudi" aria-label="Chiudi"><span>${document.getElementById('menu-btn').innerHTML}</span></button>
+      <button type="button" class="anteprima__chiudi" aria-label="Chiudi"><span class="x-disegnata">${document.getElementById('menu-btn').innerHTML}</span></button>
       <div class="anteprima__img media-hover" style="--r:${o.ratio}"><img src="${IMG}${o.img}" alt="${esc(o.title)}"${o.crop ? ` class="anteprima__ritaglio" style="${o.crop.style}"` : ''} /><button type="button" class="save-btn" aria-label="Salva" data-salva="${o.img}" data-login></button></div>
       <button type="button" class="anteprima__testa" aria-expanded="false" aria-controls="anteprima-testo">
         <span class="anteprima__titolo" id="anteprima-titolo">${esc(o.title)}</span>
