@@ -41,6 +41,20 @@
   menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
+  // Voci del menu e "Inizia" nella home: prima finisce la transizione del pulsante, poi si cambia pagina
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.menu-overlay a[href], .btn-inizia');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (document.querySelector('.is-scelta')) return;       // una scelta è già in corso
+    a.classList.add('is-scelta');
+    const fine = Promise.allSettled(a.getAnimations().map((t) => t.finished));
+    const limite = new Promise((ok) => setTimeout(ok, 500));
+    Promise.race([fine, limite]).then(() => { location.href = a.href; });
+  });
+  // tornando indietro la pagina può riapparire com'era: il pulsante non deve restare acceso
+  window.addEventListener('pageshow', () => document.querySelectorAll('.is-scelta').forEach((a) => a.classList.remove('is-scelta')));
+
   // Lingua: il pulsante mostra quella a cui si passa (EN → inglese, IT → italiano)
   const code = document.querySelector('#lang-toggle .lang-code');
   const mostraLingua = () => { code.textContent = window.LINGUA.attuale() === 'it' ? 'EN' : 'IT'; };

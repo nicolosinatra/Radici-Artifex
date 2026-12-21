@@ -91,15 +91,13 @@
               color .3s cubic-bezier(0, 0, .58, 1);
 }
 .btn-inizia__label--hover { display: none; }
-.btn-inizia:hover, .btn-inizia:focus-visible {
+.btn-inizia:is(:hover, :focus-visible, .is-scelta) {
   background: var(--c-orange);
   box-shadow: inset 0 0 0 1px var(--c-orange);
   color: var(--c-bg);
 }
-.btn-inizia:hover .btn-inizia__label--default,
-.btn-inizia:focus-visible .btn-inizia__label--default { display: none; }
-.btn-inizia:hover .btn-inizia__label--hover,
-.btn-inizia:focus-visible .btn-inizia__label--hover { display: inline; }
+.btn-inizia:is(:hover, :focus-visible, .is-scelta) .btn-inizia__label--default { display: none; }
+.btn-inizia:is(:hover, :focus-visible, .is-scelta) .btn-inizia__label--hover { display: inline; }
 
 @media (min-width: 800px) {
   .testini {

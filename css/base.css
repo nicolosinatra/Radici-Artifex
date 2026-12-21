@@ -295,6 +295,8 @@ img { display: block; max-width: 100%; }
 :is(.menu-btn[aria-expanded="true"], .x-disegnata) .menu-btn__bar--bot { transform: matrix(.70711, -.70711, .70711, .70711, 2.558, 2.675); }
 
 /* ---------- Menu overlay ---------- */
+/* colore di riempimento delle voci su telefono: registrato, così può sfumare anche dentro un gradiente */
+@property --voce { syntax: "<color>"; inherits: false; initial-value: transparent; }
 .menu-overlay {
   position: fixed;
   z-index: 100;
@@ -344,11 +346,63 @@ img { display: block; max-width: 100%; }
   border: 1px solid var(--c-brown);
 }
 .menu-item, .btn-box { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
-.menu-item:hover, .menu-item:focus-visible,
-.btn-box:hover, .btn-box:focus-visible {
+.menu-item:hover, .menu-item:focus-visible, .menu-item:active, .menu-item.is-scelta,
+.btn-box:hover, .btn-box:focus-visible, .btn-box:active, .btn-box.is-scelta {
   background: var(--c-orange);
   border-color: var(--c-orange);
   color: var(--c-bg);
+}
+
+/* Su telefono il menu riempie esattamente lo schermo: niente scorrimento, le 4 voci si dividono l'altezza libera */
+@media (max-width: 799.98px) {
+  html:has(.menu-overlay:not([hidden])) { overflow: hidden; } /* ferma la pagina dietro */
+  /* la sfocatura è del livello a tutto schermo, non delle singole voci */
+  .menu-overlay {
+    left: 0; right: 0; bottom: auto;
+    padding-inline: var(--side);
+    background: rgba(255, 255, 255, .4);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    height: 100vh;
+    height: 100dvh; /* segue le barre del browser che compaiono e scompaiono */
+    gap: clamp(12px, 3.5dvh, 30px);
+    padding-bottom: clamp(12px, 3.5dvh, 40px);
+    overflow: hidden;
+    touch-action: pinch-zoom;
+  }
+  .menu-overlay__list { flex: 1 1 0; min-height: 0; container-type: size; }
+  .menu-overlay__list li { flex: 1 1 0; min-height: 0; }
+  .menu-item {
+    height: 100%;
+    padding-top: clamp(8px, 6cqh, 36px);
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* sfondo arancione e scritta chiara sfumano insieme; js/main.js cambia pagina a transizione finita */
+  .menu-item { transition: --voce .15s ease, border-color .15s ease, color .15s ease; }
+  .menu-item, .menu-overlay .btn-box { -webkit-tap-highlight-color: transparent; }
+  .menu-item:is(:hover, :focus-visible, :active, .is-scelta) { --voce: var(--c-orange); }
+  /* le voci sono trasparenti: l'arancione si ferma dove comincia la voce seguente, seguendone gli angoli */
+  .menu-item:not(.menu-item--last), .menu-item:not(.menu-item--last):is(:hover, :focus-visible, :active, .is-scelta) {
+    background:
+      linear-gradient(var(--voce) 0 0) top / 100% calc(100% - 20px),
+      radial-gradient(circle at 100% 100%, transparent 19.5px, var(--voce) 20px) left bottom / 20px 20px,
+      radial-gradient(circle at 0 100%, transparent 19.5px, var(--voce) 20px) right bottom / 20px 20px;
+    background-repeat: no-repeat;
+    background-origin: border-box;
+  }
+  .menu-item--last, .menu-item--last:is(:hover, :focus-visible, :active, .is-scelta) { background: var(--voce); }
+  /* la navbar sta sopra al livello sfocato: nitida e cliccabile, anche dove di solito scorre via con la pagina */
+  html:has(.menu-overlay:not([hidden])) :is(.site-logo, .home-logo, .utente) { position: fixed; z-index: 101; }
+  html:has(.menu-overlay:not([hidden])) .home-logo::before { content: none; }
+  html:has(.menu-overlay:not([hidden])) .home-logo { max-width: 345px; } /* in orizzontale non copre la prima voce */
+  .menu-overlay__footer { gap: clamp(8px, 1.8dvh, 20px); }
+  .menu-overlay__footer .btn-box { height: clamp(40px, 6dvh, 50px); padding-block: 0; }
+}
+/* telefono in orizzontale: Profilo e Lingua affiancati */
+@media (max-width: 799.98px) and (max-height: 480px) {
+  .menu-overlay__footer { flex-direction: row; }
 }
 
 @media (prefers-reduced-motion: reduce) {
