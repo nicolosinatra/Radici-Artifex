@@ -28,14 +28,14 @@
 /* ---------- L'urgenza della conservazione ---------- */
 .urgenza {
   position: relative;
-  padding: 20px 16px 20px 32px;
+  padding: 20px var(--side);
 }
 @media (min-width: 800px) { .urgenza { padding: 60px 60px 60px 60px; } }
 .urgenza__card {
   background: rgba(255, 255, 255, .8);
   border: 1px solid var(--c-brown);
   border-radius: 20px;
-  padding: 60px 40px 60px 60px;
+  padding: 60px 30px 60px 60px;
   display: flex;
   justify-content: center;
 }
@@ -56,7 +56,15 @@
   width: 80px;
   transform: translateY(-50%);
 }
-@media (min-width: 800px) { .urgenza__deco { width: 150px; } }
+/* telefono: due coppie di fili, come in Figma */
+@media (max-width: 799.98px) {
+  .urgenza__deco { width: 50px; top: 30%; }
+  .urgenza__deco--sotto { top: 70%; }
+}
+@media (min-width: 800px) {
+  .urgenza__deco { width: 150px; }
+  .urgenza__deco--sotto { display: none; }
+}
 
 /* ---------- Blocchi numerati (2.1.1, 2.2.x) ---------- */
 .numbered { display: flex; align-items: flex-start; gap: 20px; }
@@ -73,8 +81,20 @@
 .servizi .numbered { gap: 30px; }
 .servizi .numbered__body > p { margin-bottom: 10px; }
 .risorsa { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-@media (max-width: 799px) {
-  .numbered { flex-direction: column; gap: 10px; }
+/* telefono: numero accanto al titolo, il resto sotto a tutta larghezza */
+@media (max-width: 799.98px) {
+  .numbered, .servizi .numbered { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 16px; }
+  .numbered .numbered__body, .numbered .corsi__head { display: contents; }
+  .numbered__body > *, .corsi__head > * { grid-column: 1 / -1; }
+  .numbered__body > h3, .corsi__head > h3 { grid-column: 2; }
+  .servizi { gap: 60px; }
+  .servizi .numbered__body > p { margin-bottom: 0; }
+  .risorsa { align-items: stretch; }
+  .servizi .risorsa + .risorsa { margin-top: 20px; }
+  .doc-section .btn { justify-content: center; text-align: center; }
+  .doc-section .t-sub br { display: none; }
+  .page-head { padding-bottom: 20px; }
+  .page-head .t-h1 { font-size: min(var(--fs-h1), 14.7vw); } /* su schermi stretti "Documentarsi" resta nei margini */
 }
 
 /* ---------- Corsi ---------- */
@@ -109,7 +129,13 @@
   color: #000;
   font-weight: 300;
 }
-@media (max-width: 799px) { .corsi__more { left: 0; } }
+/* telefono: chiuso mostra i primi due corsi interi, senza tagliare il testo */
+@media (max-width: 799.98px) {
+  .corsi, .corsi.is-open { height: auto; padding-bottom: 0; overflow: visible; }
+  .corsi:not(.is-open) .corso:nth-child(n+3), .corsi__fade { display: none; }
+  .corsi__list { margin-top: 20px; }
+  .corsi__more { position: static; align-self: flex-start; padding: 10px 0; }
+}
 .corsi__more:hover { color: var(--c-orange); }
 .corsi__arrow { display: inline-block; transform: rotate(90deg); padding-top: 3px; }
 .corsi.is-open .corsi__arrow { transform: rotate(-90deg); }
@@ -161,6 +187,7 @@
   line-height: 1.2;
   caret-color: var(--c-brown);
 }
+@media (max-width: 799.98px) { .quiz__field input { font-size: 16px; } } /* niente zoom automatico su iPhone */
 .quiz__field input:focus { outline: none; border-color: var(--c-orange); }
 .quiz__field label {
   position: absolute;
