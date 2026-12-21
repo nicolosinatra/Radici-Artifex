@@ -73,6 +73,14 @@
 /* Pannello filtri espanso */
 .filters { display: none; flex-direction: column; gap: 40px; }
 .filters.is-open { display: flex; }
+/* Telefono, pannello aperto: navbar e ricerca restano ferme con il loro sfondo, scorrono solo i filtri, che spariscono lì sotto */
+@media (max-width: 799.98px) {
+  .explore-bar:has(.filters.is-open) { gap: 0; padding-bottom: 0; overflow: hidden; }
+  .explore-bar:has(.filters.is-open) .explore-bar__row { flex: none; padding-bottom: 10px; }
+  .filters.is-open { flex: 0 1 auto; min-height: 0; padding: 20px 0 30px; overflow-y: auto; overscroll-behavior: contain; }
+  .filters.is-open > * { flex: none; }
+  body:has(.filters.is-open) .view-switch { display: none; } /* coprirebbe "Chiudi" */
+}
 .filters__groups {
   display: flex;
   flex-direction: column;
@@ -141,6 +149,7 @@
 
 /* ---------- Griglia ---------- */
 .griglia { padding: max(var(--grid-top), var(--bar-h, 0px)) 40px 100px; } /* --bar-h: altezza della barra, da js/esplorare.js */
+@media (max-width: 799.98px) { .griglia { padding-inline: var(--side); } } /* stessi margini di logo e barra */
 .griglia .opera[hidden], .griglia__vuota[hidden] { display: none; }
 .griglia__vuota { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 10px; }
 .griglia__cols { columns: 1; column-gap: 20px; }
@@ -189,6 +198,11 @@
 /* L'immagine è ritagliata da un contenitore interno, così il menu raccolta può uscire dai bordi */
 .griglia .opera__media { overflow: visible; }
 .opera__clip { position: absolute; inset: 0; overflow: hidden; }
+/* Telefono: sulle immagini resta solo l'icona per salvare, sempre visibile */
+@media (max-width: 799.98px) {
+  .griglia .raccolta-sel { display: none; }
+  .griglia .opera__media .save-btn { opacity: 1; }
+}
 
 /* ---------- Scheda dettaglio (si apre a destra al clic) ---------- */
 html.scheda-aperta { overflow: hidden; }
@@ -251,6 +265,16 @@ html.scheda-aperta { overflow: hidden; }
 .scheda__rel { display: flex; flex-direction: column; gap: 10px; text-align: left; }
 .scheda__rel-img { display: block; width: 100%; }
 .scheda__rel img { width: 100%; height: auto; display: block; }
+/* Telefono: niente sborda. Colonne sempre uguali, etichette lunghe su più righe, valori allineati anche con "Collocazione:" */
+@media (max-width: 799.98px) {
+  .scheda { padding-inline: var(--side); }
+  .scheda__rels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scheda__rel:nth-child(n+3) { display: none; } /* solo due proposte per gruppo; le altre con "Espandi" */
+  .scheda .opera__tags > li { max-width: 100%; }
+  .scheda .pill { height: auto; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+  .scheda__desc, .scheda__title, .scheda__row dd { overflow-wrap: break-word; }
+}
+@media (max-width: 499px) { .scheda__row { gap: 15px; } .scheda__row dt { flex-basis: 128px; } }
 
 /* ---------- Mappa ---------- */
 .mappa { position: fixed; inset: 0; z-index: 1; }

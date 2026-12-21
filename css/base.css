@@ -484,6 +484,7 @@ img { display: block; max-width: 100%; }
   line-height: 1.2;
 }
 @media (min-width: 800px) { .search input { width: 217px; } }
+@media (max-width: 799.98px) { .search input { font-size: 16px; } } /* sotto i 16px iPhone ingrandisce la pagina quando si tocca il campo */
 .search input::placeholder { color: var(--c-brown); opacity: .5; }
 .search input:focus { outline: none; }
 .search input::-webkit-search-cancel-button { /* "x" per cancellare, arancione al posto del blu del browser */
