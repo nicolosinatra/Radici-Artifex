@@ -228,3 +228,29 @@
   border-color: var(--c-orange);
   color: var(--c-bg);
 }
+
+/* ---------- Telefono: gerarchia dei testi ----------
+   1. titolo pagina        Xanh 50
+   2. sezioni              Xanh 32          "Preserva…", "Il tuo percorso…"
+   3. capitoli 2.1–2.3     Martian 20 / 500
+   4. voci 2.1.1, 2.2.x    Xanh 22          (anche il titolo del questionario)
+   5. in evidenza          Martian 14 / 500 (corsi, domande del questionario)
+   6. testo                Martian 14 / 300;  note 12 / 300 */
+@media (max-width: 799.98px) {
+  .doc-block--intro .t-h3,
+  .doc-section--percorso > .doc-block:first-child .t-sub { font-family: var(--f-serif); font-weight: 400; font-size: 32px; line-height: 1.05; }
+
+  .doc-section--percorso > .doc-block:not(:first-child) > .t-sub { font-size: 20px; font-weight: 500; line-height: 1.1; }
+
+  .numbered .t-h2 { font-size: 22px; line-height: 1.1; }
+  .quiz__title { font-size: 22px; line-height: 1.1; margin-bottom: -44px; }
+
+  .urgenza__title { font-size: 16px; font-weight: 500; }
+  .urgenza__content { gap: 30px; }
+
+  .corso__title { font-weight: 500; }
+  .corso__when { font-weight: 400; }
+  .quiz__bubble p { font-weight: 400; }
+  .doc-section .t-small { font-weight: 300; }
+  .doc-section .btn { font-weight: 400; }
+}

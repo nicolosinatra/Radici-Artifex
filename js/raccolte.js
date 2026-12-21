@@ -510,7 +510,7 @@
     const logo = document.querySelector('.site-logo[data-utente]');
     const chi = document.querySelector('.utente');
     if (logo && dentro() && !chi) {
-      logo.insertAdjacentHTML('afterend', `<a href="profilo-personale.html" class="utente${logo.classList.contains('site-logo--static') ? ' utente--static' : ''}" aria-label="Profilo di Mario.rossi">
+      logo.insertAdjacentHTML('afterend', `<a href="profilo-personale.html" class="utente" aria-label="Profilo di Mario.rossi">
         <span class="utente__nome">/ Mario.rossi</span>
         <svg class="utente__icona" viewBox="0 0 35 35" aria-hidden="true"><circle cx="17.5" cy="17.5" r="17" fill="none" stroke="#3a2112"/><circle cx="17.5" cy="12" r="6" fill="#ff5d00"/><path d="M6 29.5C7 22 11.5 18.5 17.5 18.5S28 22 29 29.5A16.5 16.5 0 0 1 6 29.5z" fill="#ff5d00"/></svg></a>`);
     } else if (chi && !dentro()) chi.remove();

@@ -133,13 +133,16 @@ img { display: block; max-width: 100%; }
   aspect-ratio: 300 / 65.44;
 }
 .site-logo img { width: 100%; height: 100%; }
-.site-logo--static { position: absolute; }   /* scorre con la pagina */
 
 /* Fascia bianca dietro all'header (pagine con contenuti che scorrono sotto) */
 .header-band {
   position: fixed; z-index: 40; left: 0; right: 0; top: 0;
   height: 150px; background: var(--c-bg);
 }
+/* pagine di testo (About, Documentarsi, Sperimentare): fascia alta quanto basta per logo e menu */
+.header-band--testo { height: 105px; }
+@media (min-width: 800px) { .header-band--testo { height: 125px; } }
+html:has(.header-band--testo) { scroll-padding-top: 145px; } /* ciò che riceve il focus non finisce sotto la fascia */
 
 /* ---------- Pulsanti e controlli ---------- */
 .btn {
@@ -393,7 +396,7 @@ img { display: block; max-width: 100%; }
     background-origin: border-box;
   }
   .menu-item--last, .menu-item--last:is(:hover, :focus-visible, :active, .is-scelta) { background: var(--voce); }
-  /* la navbar sta sopra al livello sfocato: nitida e cliccabile, anche dove di solito scorre via con la pagina */
+  /* la navbar sta sopra al livello sfocato: nitida e cliccabile */
   html:has(.menu-overlay:not([hidden])) :is(.site-logo, .home-logo, .utente) { position: fixed; z-index: 101; }
   html:has(.menu-overlay:not([hidden])) .home-logo::before { content: none; }
   html:has(.menu-overlay:not([hidden])) .home-logo { max-width: 345px; } /* in orizzontale non copre la prima voce */

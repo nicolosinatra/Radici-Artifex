@@ -80,3 +80,7 @@ body.bg-grey { background: var(--c-grey); }
   margin-top: -40px;   /* 80px fra intestazione e campi */
 }
 .auth-card__terms { text-align: center; line-height: 1.2; }
+
+/* Telefono: il riquadro scorre sotto la navbar, che resta leggibile */
+.header-band--auth { display: none; }
+@media (max-width: 799.98px) { .header-band--auth { display: block; height: 105px; background: var(--c-grey); } }

@@ -5,12 +5,10 @@
 
 /* ---------- Utente autenticato, accanto al logo ---------- */
 .utente { position: fixed; z-index: 50; top: 40px; right: 75px; }
-.utente--static { position: absolute; }
 .utente__nome { display: none; font-family: var(--f-serif); line-height: 1; white-space: nowrap; }
 .utente__icona { display: block; width: 35px; height: 35px; }
 .utente:hover .utente__nome { color: var(--c-orange); }
 .utente:hover .utente__icona circle:first-child { stroke: var(--c-orange); }
-@media (max-width: 799.98px) { .utente--static { position: fixed; } }
 @media (min-width: 800px) {
   .utente { top: 66px; right: auto; left: 387px; }
   .utente__nome { display: block; font-size: 45px; }
