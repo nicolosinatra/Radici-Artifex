@@ -4,6 +4,7 @@
   const STYLE = 'mapbox://styles/nicolosinatra/cmcbr6s4603vw01s5ermhfew8';
   const STYLE_ICONS = 'coordenadas-emilia-romagna-9klxwz'; // icone già disegnate nello stile: si confonderebbero con gli artefatti
   const START = [[-4, 30.6], [29, 52.5]];                  // inquadratura iniziale: Italia al centro (12.5, 42.5), fino all'Inghilterra
+  const START_PHONE = [[-0.7, 33.1], [25.7, 50.7]];        // su telefono: stesso centro, un po' più vicina
   const REGIONS = ['admin-1-boundary-bg', 'admin-1-boundary']; // confini regionali dello stile
   const REGIONS_FROM = 7;                                  // si vedono solo da questo zoom in su, non nella vista iniziale
   const SPLIT = 9;                                         // sotto questo zoom gli artefatti dello stesso tipo si raggruppano
@@ -11,7 +12,6 @@
 
   const OPERE = window.OPERE;
   const box = document.getElementById('mappa');
-  const others = document.getElementById('mappa-altri');
   const bar = document.querySelector('.explore-bar');
 
   if (!window.mapboxgl || !window.MAPBOX_TOKEN) {
@@ -34,7 +34,7 @@
   const map = new mapboxgl.Map({
     container: box,
     style: STYLE,
-    bounds: START,
+    bounds: window.matchMedia('(max-width: 799.98px)').matches ? START_PHONE : START,
     fitBoundsOptions: { padding: { top: bar.offsetHeight, bottom: 0, left: 0, right: 0 } },
     dragRotate: false,
     pitchWithRotate: false,
@@ -225,6 +225,7 @@
       <button type="button" class="btn anteprima__espandi">Espandi</button>`;
     window.RACCOLTE.aggiorna();                            // segnalibro già salvato o no
     current = i;
+    card.style.setProperty('--r', o.ratio);                // su telefono la larghezza della card dipende dall'immagine
     card.hidden = false;
     card.scrollTop = 0;
     pins[i].el.classList.add('is-active');
@@ -289,28 +290,19 @@
     return p.x >= 0 && p.x <= box.clientWidth && p.y >= coveredTop() && p.y <= box.clientHeight
       && Math.abs(back.lat - OPERE[i].coord[1]) < 1;
   };
-  function updateOthers() {
-    const n = window.ESPLORARE.visibili().filter((i) => !inView(i)).length;
-    others.hidden = !n;
-    others.textContent = n === 1 ? '1 artefatto fuori dalla vista >' : `${n} artefatti fuori dalla vista >`;
-  }
   function showAll() {
     const list = window.ESPLORARE.visibili();
     if (list.length) map.fitBounds(boundsOf(list), { padding: padding(), maxZoom: 12, duration: 1500 });
   }
-  others.addEventListener('click', showAll);
 
   map.on('zoom', arrange);
   map.on('resize', arrange);
-  map.on('move', updateOthers);
-  new ResizeObserver(() => { updateOthers(); placeCard(); }).observe(bar);
+  new ResizeObserver(placeCard).observe(bar);
   document.addEventListener('operefiltrate', () => {
     arrange();
-    updateOthers();
     placeCard();
     const list = window.ESPLORARE.visibili();
     if (list.length && !list.some(inView)) showAll();      // nessun risultato in vista: la mappa ci va da sola
   });
   arrange();
-  updateOthers();
 })();

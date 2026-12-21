@@ -1141,7 +1141,8 @@ window.OPERE = [
       "Architettura"
     ],
     "img": "f9ceb5785af12626a8c64f482e0f82e3da5ef2f7.png",
-    "ratio": "2070 / 1276",
+    "ratio": "1689 / 1150",
+    "crop": { "ratio": "1689 / 1150", "style": "width:122.56%;height:110.96%;top:-4.26%;left:-11.25%" },
     "desc": "Progetto 1225 dello Studio Nervi per l’Università di Oxford: edificio circolare a due piani con solai isostatici e grande cupola reticolare per il Pitt Rivers Museum.",
     "autore": "Pier Luigi Nervi",
     "data": "1965 - 1968",

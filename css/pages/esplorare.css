@@ -322,6 +322,16 @@ html.scheda-aperta { overflow: hidden; }
 .anteprima__testo { margin-top: 15px; font-weight: 300; line-height: 1.2; white-space: pre-line; }
 .anteprima__espandi { margin-top: 20px; }
 @media (min-width: 800px) { .anteprima__titolo { font-size: 32px; } }
+/* Telefono: l'immagine è intera e riempie sempre la larghezza. Se lo schermo è basso si stringe tutta la card, non solo l'immagine
+   (20px = bordi e margini interni; 220px = bottoni, titolo e distanze) */
+@media (max-width: 799.98px) {
+  .anteprima { width: calc(20px + clamp(180px, (100dvh - var(--bar-h, 188px) - 220px) * (var(--r)), min(295px, 100vw - 86px))); }
+  .anteprima__img { width: 100%; }
+  .anteprima__chiudi { margin-bottom: 6px; }
+  .anteprima__testa { margin-top: 12px; padding-bottom: 10px; }
+  .anteprima__espandi { margin-top: 12px; }
+}
+@media (max-width: 799.98px) and (max-height: 700px) { .anteprima__titolo { font-size: 20px; } }
 /* "i" con i crediti della mappa, a destra del logo Mapbox */
 .crediti { position: fixed; z-index: 2; left: 102px; bottom: 7px; }
 .crediti summary {
@@ -355,6 +365,3 @@ html.scheda-aperta { overflow: hidden; }
 .mappa__info > * { pointer-events: auto; }
 .mappa__info .griglia__etichette { padding: 0; }
 .mappa__info .griglia__vuota { padding: 15px; background: var(--c-white); border: 1px solid var(--c-brown); }
-.mappa__altri { padding: 5px 10px; background: var(--c-white); border: 1px solid var(--c-brown); font-size: 12px; font-weight: 300; line-height: 1.2; }
-.mappa__altri[hidden] { display: none; }
-.mappa__altri:hover { background: var(--c-orange); border-color: var(--c-orange); color: var(--c-bg); }

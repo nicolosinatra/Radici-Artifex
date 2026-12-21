@@ -15,7 +15,6 @@
   // Testi con una parte variabile. I titoli delle raccolte restano come sono stati scritti.
   const REGOLE = [
     [/^(\d+) artefatt[oi] trovat[oi]$/, (n) => `${artefatti(n)} found`],
-    [/^(\d+) artefatt[oi] fuori dalla vista >$/, (n) => `${artefatti(n)} out of view >`],
     [/^(.+): (\d+) artefatti$/, (t, n) => `${en(t)}: ${artefatti(n)}`],
     [/^(.+), (\d+) artefatti — ingrandisci$/, (t, n) => `${en(t)}, ${artefatti(n)} — zoom in`],
     [/^(.+) — anteprima$/, (t) => `${en(t)} — preview`],
