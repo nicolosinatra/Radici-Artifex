@@ -104,6 +104,8 @@ window.TESTI_EN = {
   "Consulta gli standard": "Read the standards",
   "2.3 Digitalizzazione": "2.3 Digitisation",
   "Qui di seguito puoi trovare un breve questionario per intraprendere il percorso di digitalizzazione più adatto alle tue esigenze.": "Below you will find a short questionnaire to start the digitisation path best suited to your needs.",
+  "Crediti della mappa": "Map credits",
+  "Migliora questa mappa": "Improve this map",
   "Prima di iniziare:": "Before you start:",
   "Avete mai intrapreso campagne di digitalizzazione del vostro patrimonio culturale?": "Have you ever carried out campaigns to digitise your cultural heritage?",
   "Si, ho esperienza al riguardo": "Yes, I have experience with this",

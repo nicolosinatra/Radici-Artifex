@@ -38,7 +38,26 @@
     fitBoundsOptions: { padding: { top: bar.offsetHeight, bottom: 0, left: 0, right: 0 } },
     dragRotate: false,
     pitchWithRotate: false,
-    attributionControl: false,                             // di Mapbox resta visibile solo il logo
+    attributionControl: false,                             // di Mapbox resta visibile solo il logo; i crediti sono nella "i"
+  });
+
+  // Crediti richiesti da Mapbox e OpenStreetMap: una "i" accanto al logo, che li mostra al clic
+  document.body.insertAdjacentHTML('beforeend', `
+    <details class="crediti">
+      <summary aria-label="Crediti della mappa">i</summary>
+      <p class="crediti__testo">
+        <a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener" translate="no">© Mapbox</a>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" translate="no">© OpenStreetMap</a>
+        <a href="https://apps.mapbox.com/feedback/" target="_blank" rel="noopener">Migliora questa mappa</a>
+      </p>
+    </details>`);
+  const crediti = document.querySelector('.crediti');
+  document.addEventListener('pointerdown', (e) => { if (!crediti.contains(e.target)) crediti.open = false; });
+  crediti.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !crediti.open) return;
+    e.stopPropagation();
+    crediti.open = false;
+    crediti.querySelector('summary').focus();
   });
   map.touchZoomRotate.disableRotation();
   map.on('style.load', () => {

@@ -1,3 +1,3 @@
 // Copia questo file come js/config.local.js e inserisci il tuo token Mapbox pubblico (pk.…).
-// js/config.local.js è escluso da git (.gitignore), quindi il token non finisce su GitHub.
+// Attenzione: js/config.local.js è pubblicato su GitHub. Usa solo un token limitato all'indirizzo del sito.
 window.MAPBOX_TOKEN = '';
