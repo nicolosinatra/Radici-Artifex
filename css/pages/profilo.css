@@ -113,3 +113,29 @@ body.bg-grey { background: var(--c-grey); }
     url("../../assets/img/figma/c19e725b4d1f23a9b5dc6c2055bb746bb01545b7.svg") center / 7px 7px no-repeat,
     url("../../assets/img/figma/ff8b8dffd1e97983a1b015d3a6e0784b95cfba9e.svg") center / 100% 100% no-repeat;
 }
+
+/* ---------- Telefono ---------- */
+@media (max-width: 799.98px) {
+  /* fissa resta solo la navbar: l'indice scorre con la pagina e passa sotto */
+  .header-band--profilo { height: 105px; }
+  .profilo-nav { position: absolute; z-index: 30; top: 122px; gap: 0; }
+  .profilo-nav a { padding: 8px 0; }
+  .profilo { padding-bottom: 80px; }
+  .card { scroll-margin-top: 120px; padding: 25px 20px 30px; gap: 25px; }
+
+  .label { font-weight: 300; }
+  .field + .label, .field-row + .label { margin-top: 10px; }
+  .field, .field--soft { height: 47px; font-size: 16px; } /* sotto i 16px iPhone ingrandisce la pagina */
+  .field-row, .field-row--tight { gap: 10px; }
+
+  /* righe più comode da toccare; quadratino in linea con la prima riga di testo */
+  .opt-list { gap: 0; }
+  .opt, .check { padding: 8px 0; }
+  .check { align-items: flex-start; }
+  .opt-group { gap: 8px; }
+
+  /* occhio: stessa icona, area di tocco grande quanto il campo */
+  .pw .field { padding-right: 47px; }
+  .pw__eye { right: 0; top: 0; width: 47px; height: 47px; transform: none; background-size: 7px 7px, 15px 10.83px; }
+}
+@media (max-width: 349.98px) { .field, .field--soft { font-stretch: 85%; } } /* schermi stretti: caratteri più stretti, così il contenuto non è tagliato */

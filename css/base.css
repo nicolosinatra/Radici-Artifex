@@ -544,3 +544,14 @@ html:has(.header-band--testo) { scroll-padding-top: 145px; } /* ciò che riceve 
 .media-hover:hover::after, .media-hover:has(:focus-visible)::after { opacity: 1; }
 .media-hover:hover .save-btn, .media-hover:has(:focus-visible) .save-btn, .media-hover .save-btn[aria-expanded="true"] { opacity: 1; }
 @media (hover: none) { .media-hover .save-btn { opacity: 1; } }
+
+/* Telefono: popup di accesso compatto, senza grandi vuoti in altezza */
+@media (max-width: 799.98px) {
+  #login-modal .modal { padding: 35px 25px 30px; gap: 25px; border-radius: 40px; }
+  #login-modal .modal__head { gap: 12px; }
+  #login-modal .modal__head:not(.modal__head--icona) { padding-top: 5px; }
+  #login-modal .modal__head--icona + .modal__campi { margin-top: 0; }
+  #login-modal .modal__campi { gap: 10px; }
+  #login-modal .modal__icon { width: 125px; }
+  #login-modal .close-x { top: 20px; right: 22px; }
+}

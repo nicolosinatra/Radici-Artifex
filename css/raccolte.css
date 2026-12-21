@@ -5,15 +5,22 @@
 
 /* ---------- Utente autenticato, accanto al logo ---------- */
 .utente { position: fixed; z-index: 50; top: 40px; right: 75px; }
-@media (max-width: 349.98px) { .site-logo:has(+ .utente) { width: 180px; } } /* schermi stretti: la scritta non tocca l'icona */
+@media (max-width: 349.98px) { .site-logo:has(+ .utente) { width: 174px; } } /* schermi stretti: la scritta non tocca l'icona */
 .utente__nome { display: none; font-family: var(--f-serif); line-height: 1; white-space: nowrap; }
-.utente__icona { display: block; width: 35px; height: 35px; }
-.utente:hover .utente__nome { color: var(--c-orange); }
-.utente:hover .utente__icona circle:first-child { stroke: var(--c-orange); }
+.utente__icona { display: block; } /* sagoma a pastello, come le linee del menu */
+/* telefono: icona e, sotto, nome e iniziale del cognome; insieme alti quanto la scritta ARTIFEX */
+.utente__breve { font-size: 11px; line-height: 7px; padding-bottom: 1px; white-space: nowrap; }
+@media (max-width: 799.98px) {
+  .utente { --alt: 44px; right: 62px; height: var(--alt); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .utente__icona { width: auto; height: calc(var(--alt) - 12px); }
+  .utente::after { content: ''; position: absolute; inset: -10px -4px; } /* area di tocco più ampia del disegno */
+}
+@media (max-width: 349.98px) { .utente { --alt: 38px; } .utente__breve { font-stretch: 85%; } }
+.utente:hover :is(.utente__nome, .utente__breve) { color: var(--c-orange); }
 @media (min-width: 800px) {
   .utente { top: 66px; right: auto; left: 387px; }
   .utente__nome { display: block; font-size: 45px; }
-  .utente__icona { display: none; }
+  .utente__icona, .utente__breve { display: none; }
 }
 @media (min-width: 1280px) {
   .utente { top: 48px; left: 427px; }

@@ -84,3 +84,13 @@ body.bg-grey { background: var(--c-grey); }
 /* Telefono: il riquadro scorre sotto la navbar, che resta leggibile */
 .header-band--auth { display: none; }
 @media (max-width: 799.98px) { .header-band--auth { display: block; height: 105px; background: var(--c-grey); } }
+
+/* Telefono: riquadri compatti, senza grandi vuoti in altezza */
+@media (max-width: 799.98px) {
+  .auth { padding: 120px var(--side) 40px; }
+  .auth-card { padding: 35px 25px 30px; border-radius: 40px; }
+  .auth-card__passo { gap: 25px; }
+  .auth-card__head { gap: 12px; }
+  .auth-card__fields { gap: 10px; margin-top: 0; }
+  .auth-card__terms { margin-top: 5px; }
+}
