@@ -7,7 +7,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const pills = (tags) => tags.map((t) => `<li><button type="button" class="pill" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button></li>`).join('');
 
-  // ---------- Hover: descrizione + finta raccolta ----------
+  // ---------- Hover: descrizione e raccolta in cui salvare (js/raccolte.js) ----------
   cards.forEach((card, i) => {
     const o = OPERE[i];
     if (!o) return;
@@ -24,43 +24,8 @@
     clip.className = 'opera__clip';
     media.querySelectorAll('.opera__img').forEach((img) => clip.appendChild(img));
     media.prepend(clip);
-    media.insertAdjacentHTML('beforeend', `
-      <div class="raccolta-sel">
-        <button type="button" class="raccolta-sel__btn" aria-expanded="false">Design e Arc..<span class="raccolta-sel__chev" aria-hidden="true">&gt;</span></button>
-        <div class="raccolta-sel__menu" hidden>
-          <p class="raccolta-sel__title">Connetti</p>
-          <label class="search raccolta-sel__search">
-            <img src="${IMG}b25da22bbdff0636e3595fa09b24c905bc2370a0.svg" alt="" class="search__icon" />
-            <span class="sr-only">Cerca raccolta</span>
-            <input type="search" placeholder="Search" />
-          </label>
-          <button type="button" class="raccolta-sel__new" data-login="Ciao! Per poter creare una raccolta è necessario autenticarsi">
-            <span class="raccolta-sel__plus" aria-hidden="true"></span>Crea una nuova raccolta
-          </button>
-        </div>
-      </div>`);
-  });
-
-  // Apri/chiudi il menu della raccolta (senza aprire la scheda)
-  function closeMenus(except) {
-    document.querySelectorAll('.raccolta-sel__menu').forEach((m) => {
-      if (m === except) return;
-      m.hidden = true;
-      m.closest('.raccolta-sel').classList.remove('is-open');
-      m.previousElementSibling.setAttribute('aria-expanded', 'false');
-    });
-  }
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.raccolta-sel__btn');
-    if (btn) {
-      const menu = btn.nextElementSibling;
-      closeMenus(menu);
-      menu.hidden = !menu.hidden;
-      btn.closest('.raccolta-sel').classList.toggle('is-open', !menu.hidden);
-      btn.setAttribute('aria-expanded', String(!menu.hidden));
-      return;
-    }
-    if (!e.target.closest('.raccolta-sel')) closeMenus();
+    media.insertAdjacentHTML('beforeend', window.RACCOLTE.menu(o.img));
+    card.querySelector('.save-btn').dataset.salva = o.img;
   });
 
   // ---------- Filtri ----------
@@ -259,7 +224,7 @@
       <button type="button" class="scheda__back" data-close-scheda>Torna indietro &gt;</button>
       <div class="scheda__media">
         ${media(o.img, i, o.title)}
-        <button type="button" class="save-btn" aria-label="Salva" data-login></button>
+        <button type="button" class="save-btn" aria-label="Salva" data-salva="${o.img}" data-login></button>
       </div>
       <ul class="opera__tags">${pills(o.tags)}</ul>
       <div class="scheda__info">
@@ -284,6 +249,7 @@
     if (!o) return;
     if (panel.hidden) lastFocus = document.activeElement;
     render(o, i);
+    window.RACCOLTE.aggiorna();                            // segnalibro già salvato o no
     backdrop.hidden = false;
     panel.hidden = false;
     panel.scrollTop = 0;
@@ -331,11 +297,12 @@
   backdrop.addEventListener('click', closeScheda);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    const login = document.getElementById('login-modal');
-    if (login && !login.hidden) return; // prima si chiude il popup di accesso
-    closeMenus();
     closeScheda();
   });
+
+  // Dalla bacheca: ?opera=<immagine> apre la scheda
+  const opera = OPERE.findIndex((o) => o.img === new URLSearchParams(location.search).get('opera'));
+  if (opera >= 0) openScheda(opera);
 
   window.ESPLORARE = { apri: openScheda, visibili: () => shown }; // usato da js/mappa.js
 })();

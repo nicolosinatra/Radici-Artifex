@@ -4,6 +4,8 @@
   const STYLE = 'mapbox://styles/nicolosinatra/cmcbr6s4603vw01s5ermhfew8';
   const STYLE_ICONS = 'coordenadas-emilia-romagna-9klxwz'; // icone già disegnate nello stile: si confonderebbero con gli artefatti
   const START = [[-4, 30.6], [29, 52.5]];                  // inquadratura iniziale: Italia al centro (12.5, 42.5), fino all'Inghilterra
+  const REGIONS = ['admin-1-boundary-bg', 'admin-1-boundary']; // confini regionali dello stile
+  const REGIONS_FROM = 7;                                  // si vedono solo da questo zoom in su, non nella vista iniziale
   const SPLIT = 9;                                         // sotto questo zoom gli artefatti dello stesso tipo si raggruppano
   const STEP = 42;                                         // distanza in px tra icone vicine
 
@@ -41,6 +43,7 @@
   map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'bottom-left');
   map.on('style.load', () => {
     if (map.getLayer(STYLE_ICONS)) map.setLayoutProperty(STYLE_ICONS, 'visibility', 'none');
+    REGIONS.forEach((id) => { if (map.getLayer(id)) map.setLayerZoomRange(id, REGIONS_FROM, 24); });
   });
 
   // ---------- Segnaposto ----------
@@ -192,18 +195,16 @@
     closePreview();
     home = before;                                         // passando da un'icona all'altra si torna al punto iniziale
     const o = OPERE[i];
-    const img = `<img src="${IMG}${o.img}" alt="${esc(o.title)}" />`;
     card.innerHTML = `
       <button type="button" class="anteprima__chiudi" aria-label="Chiudi"><span>${document.getElementById('menu-btn').innerHTML}</span></button>
-      <div class="anteprima__img">${o.crop
-        ? `<div class="anteprima__crop${parseFloat(o.crop.ratio) < parseFloat(o.crop.ratio.split('/')[1]) ? ' anteprima__crop--alto' : ''}" style="aspect-ratio:${o.crop.ratio}"><img src="${IMG}${o.img}" alt="${esc(o.title)}" style="${o.crop.style}" /></div>`
-        : img}</div>
+      <div class="anteprima__img media-hover" style="--r:${o.ratio}"><img src="${IMG}${o.img}" alt="${esc(o.title)}"${o.crop ? ` class="anteprima__ritaglio" style="${o.crop.style}"` : ''} /><button type="button" class="save-btn" aria-label="Salva" data-salva="${o.img}" data-login></button></div>
       <button type="button" class="anteprima__testa" aria-expanded="false" aria-controls="anteprima-testo">
         <span class="anteprima__titolo" id="anteprima-titolo">${esc(o.title)}</span>
         <img src="${IMG}08318cec96128db335977957ec87a1e30aa67abd.svg" alt="" class="filters-toggle__chevron" />
       </button>
       <p class="anteprima__testo" id="anteprima-testo" hidden>${esc(o.hover)}</p>
       <button type="button" class="btn anteprima__espandi">Espandi</button>`;
+    window.RACCOLTE.aggiorna();                            // segnalibro già salvato o no
     current = i;
     card.hidden = false;
     card.scrollTop = 0;

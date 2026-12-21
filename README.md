@@ -11,22 +11,26 @@ Nessun framework né build: basta aprire `index.html`, oppure usare un server lo
 | `ambiti.html` | Ambiti creativi (dopo "INIZIA") |
 | `esplorare-griglia.html` | 1. Esplorare — griglia delle opere |
 | `esplorare-mappa.html` | 1. Esplorare — mappa (Mapbox) |
-| `bacheca1-espansa.html` | Bacheca / raccolta |
+| `bacheca1-espansa.html?id=…` | Bacheca: contenuto di una raccolta |
 | `documentarsi.html` | 2. Documentarsi |
 | `sperimentare.html` | 3. Sperimentare |
 | `about.html` | 4. About |
-| `profilo-personale.html` | Profilo (con popup di accesso) |
-| `autenticazione.html` | Registrazione / accesso |
+| `profilo-personale.html` | Profilo (con popup di accesso, se non si è autenticati) |
+| `autenticazione.html` | Registrazione simulata, in quattro passi |
 
 ## Struttura
 
 - `css/base.css` — font, colori, scala tipografica, logo, menu, pulsanti, popup: tutto ciò che è condiviso.
 - `css/pages/*.css` — stili specifici di ogni pagina.
 - `js/main.js` — inserisce il menu in ogni pagina (si modifica in un solo punto) e gestisce le interazioni comuni
-  (`data-expand`, `data-toggle`, `data-choice-group`, `data-check`, `data-login` per il popup di accesso).
+  (`data-expand`, `data-toggle`, `data-choice-group`, `data-check`).
 - `js/opere.js` — dati dei 16 artefatti della griglia (descrizione all'hover, scheda dettaglio, opere correlate),
   nello stesso ordine delle schede in `esplorare-griglia.html`.
-- `js/esplorare.js` — griglia e mappa: ricerca e filtri (ambito, periodo, fondo, etichette sotto le immagini), descrizione e raccolta all'hover, scheda dettaglio a destra al clic ("Espandi" mostra le opere correlate nella griglia).
+- `js/raccolte.js` (stili in `css/raccolte.css`) — popup di accesso e registrazione simulati come in Figma, salvataggio degli artefatti,
+  creazione/modifica/eliminazione delle raccolte, menu "Connetti", popup degli artefatti già salvati. Accesso e raccolte durano
+  una visita (`sessionStorage`): chiusa la scheda del browser si riparte da zero, come nel prototipo. Va caricato dopo `js/opere.js` e prima degli script di pagina.
+- `js/sperimentare.js` — elenco delle raccolte. `js/bacheca.js` — contenuto di una raccolta: ordine, spostamenti, artefatti simili.
+- `js/esplorare.js` — griglia e mappa: ricerca e filtri (ambito, periodo, fondo, etichette sotto le immagini), descrizione all'hover, scheda dettaglio a destra al clic ("Espandi" mostra le opere correlate nella griglia).
 - `js/mappa.js` — mappa Mapbox: un segnaposto per artefatto, con l'icona dell'ambito, con la card di anteprima al clic, nel luogo di collocazione (`coord` in `js/opere.js`, `[longitudine, latitudine]`).
 - `assets/` — font (Martian Mono, Xanh Mono, Inter), logo, GIF e immagini esportate da Figma (`assets/img/figma/`).
 
