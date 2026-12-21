@@ -9,7 +9,7 @@ window.OPERE = [
     "tags": [
       "Mario Bellini",
       "Design del prodotto",
-      "Prototipo",
+      "Prototipi",
       "CSAC"
     ],
     "ambiti": [
@@ -132,7 +132,7 @@ window.OPERE = [
         "tags": [
           "Mario Bellini",
           "Design del prodotto",
-          "Prototipo",
+          "Prototipi",
           "CSAC"
         ],
         "ref": 0
@@ -300,7 +300,7 @@ window.OPERE = [
         "tags": [
           "Mario Bellini",
           "Design del prodotto",
-          "Prototipo",
+          "Prototipi",
           "CSAC"
         ],
         "ref": 0
@@ -364,7 +364,7 @@ window.OPERE = [
         "tags": [
           "Mario Bellini",
           "Design del prodotto",
-          "Prototipo",
+          "Prototipi",
           "CSAC"
         ],
         "ref": 0
@@ -416,7 +416,7 @@ window.OPERE = [
         "tags": [
           "Mario Bellini",
           "Design del prodotto",
-          "Prototipo",
+          "Prototipi",
           "CSAC"
         ],
         "ref": 0
@@ -584,7 +584,7 @@ window.OPERE = [
         "tags": [
           "Mario Bellini",
           "Design del prodotto",
-          "Prototipo",
+          "Prototipi",
           "CSAC"
         ],
         "ref": 0
@@ -616,7 +616,7 @@ window.OPERE = [
         "tags": [
           "Mario Bellini",
           "Design del prodotto",
-          "Prototipo",
+          "Prototipi",
           "CSAC"
         ],
         "ref": 0
@@ -668,7 +668,7 @@ window.OPERE = [
         "tags": [
           "Mario Bellini",
           "Design del prodotto",
-          "Prototipo",
+          "Prototipi",
           "CSAC"
         ],
         "ref": 0
@@ -795,7 +795,7 @@ window.OPERE = [
         "tags": [
           "Mario Bellini",
           "Design del prodotto",
-          "Prototipo",
+          "Prototipi",
           "CSAC"
         ],
         "ref": 0
@@ -1215,7 +1215,7 @@ window.OPERE = [
         "tags": [
           "Mario Bellini",
           "Design del prodotto",
-          "Prototipo",
+          "Prototipi",
           "CSAC"
         ],
         "ref": 0
