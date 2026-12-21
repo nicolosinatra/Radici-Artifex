@@ -46,3 +46,13 @@
 .raccolta__conta { font-size: 10px; line-height: 1.2; }
 .raccolta { container-type: inline-size; }
 .raccolta__piu { position: absolute; right: 15px; top: calc(100cqw / 1.5 - 65px); } /* in basso a destra nel riquadro */
+
+/* ---------- Telefono ---------- */
+@media (max-width: 799.98px) {
+  .raccolte { gap: 10px; }
+  .nuova-raccolta { gap: 20px; }
+  .raccolte__grid { min-height: 0; gap: 40px; }
+  .raccolta { width: 100%; }                      /* a tutta larghezza, come la griglia di Esplorare */
+  .raccolta__vuota { padding: 15px; font-size: 12px; }
+  .raccolta__conta { font-size: 12px; }
+}

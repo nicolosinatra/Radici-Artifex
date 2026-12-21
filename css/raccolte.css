@@ -5,6 +5,7 @@
 
 /* ---------- Utente autenticato, accanto al logo ---------- */
 .utente { position: fixed; z-index: 50; top: 40px; right: 75px; }
+@media (max-width: 349.98px) { .site-logo:has(+ .utente) { width: 180px; } } /* schermi stretti: la scritta non tocca l'icona */
 .utente__nome { display: none; font-family: var(--f-serif); line-height: 1; white-space: nowrap; }
 .utente__icona { display: block; width: 35px; height: 35px; }
 .utente:hover .utente__nome { color: var(--c-orange); }

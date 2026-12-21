@@ -265,6 +265,13 @@ html:has(.header-band--testo) { scroll-padding-top: 145px; } /* ciò che riceve 
   .page-head:has(.page-head__num--text) .page-head__text { padding-top: 35px; }
 }
 
+/* Telefono: [3] Sperimentare e [4] About alla stessa altezza di [2] Documentarsi */
+@media (max-width: 799.98px) {
+  .page-head { padding-bottom: 20px; }
+  .page-head:not(:has(.page-head__num--text)) { gap: 17px; padding-top: 191px; }
+  .page-head .t-h1 { font-size: min(var(--fs-h1), 14.7vw); } /* su schermi stretti il titolo resta nei margini */
+}
+
 /* ---------- Pulsante menu (hamburger) ---------- */
 .menu-btn {
   position: fixed;

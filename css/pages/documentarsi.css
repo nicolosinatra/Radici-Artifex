@@ -93,8 +93,6 @@
   .servizi .risorsa + .risorsa { margin-top: 20px; }
   .doc-section .btn { justify-content: center; text-align: center; }
   .doc-section .t-sub br { display: none; }
-  .page-head { padding-bottom: 20px; }
-  .page-head .t-h1 { font-size: min(var(--fs-h1), 14.7vw); } /* su schermi stretti "Documentarsi" resta nei margini */
 }
 
 /* ---------- Corsi ---------- */
