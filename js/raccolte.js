@@ -109,7 +109,7 @@
   let timer;
   function avvisa(text, action, fn) {
     clearTimeout(timer);
-    toast.innerHTML = `<span>${esc(text)}</span>${action ? `<button type="button">${esc(action)}</button>` : ''}`;
+    toast.innerHTML = `<span>${esc(text)}</span>${action ? `<button type="button" data-en="Undo">${esc(action)}</button>` : ''}`;
     if (action) toast.querySelector('button').addEventListener('click', () => { toast.textContent = ''; fn(); });
     timer = setTimeout(() => { toast.textContent = ''; }, action ? 7000 : 3500);
   }
@@ -297,7 +297,7 @@
     invio = () => {
       const titolo = nome.value.trim();
       if (!titolo) {
-        nome.setCustomValidity('Dai un titolo alla raccolta');
+        nome.setCustomValidity(window.LINGUA.traduci('Dai un titolo alla raccolta'));
         nome.reportValidity();
         return;
       }
@@ -345,7 +345,7 @@
       <div class="raccolta-sel__lista">${elenco().map((r) => `
         <button type="button" class="raccolta-sel__voce" data-connetti="${r.id}" aria-pressed="${r.opere.includes(key)}">
           <span class="raccolta-sel__mini">${r.opere.length ? miniatura(r.opere[0], 1) : ''}</span>
-          <span class="raccolta-sel__nome">${esc(r.titolo)}</span>
+          <span class="raccolta-sel__nome" translate="no">${esc(r.titolo)}</span>
           <span class="save-btn" aria-hidden="true"></span>
         </button>`).join('')}</div>
       <button type="button" class="raccolta-sel__new" ${CREA}><span class="plus-circle" aria-hidden="true"></span>Crea una nuova raccolta</button>`;
@@ -429,7 +429,7 @@
     const tutte = elenco();
     const dove = tutte.filter((r) => r.opere.includes(key)).sort((a, b) => (b.id === qui.id) - (a.id === qui.id));
     const altre = tutte.filter((r) => !r.opere.includes(key)).sort((a, b) => (b.id === qui.id) - (a.id === qui.id));
-    const mini = (r) => `<span class="raccolta-sel__mini">${r.opere.length ? miniatura(r.opere[0], 1) : ''}</span><span class="raccolta-sel__nome">${esc(r.titolo)}</span>`;
+    const mini = (r) => `<span class="raccolta-sel__mini">${r.opere.length ? miniatura(r.opere[0], 1) : ''}</span><span class="raccolta-sel__nome" translate="no">${esc(r.titolo)}</span>`;
     pop.innerHTML = `
       ${dove.length ? `<div class="salva-menu__gruppo"><p class="salva-menu__titolo">Salvato in</p>
         ${dove.map((r) => `<div class="salva-menu__voce">${mini(r)}<button type="button" class="salva-menu__togli" data-togli="${r.id}" aria-label="Rimuovi da ${esc(r.titolo)}">Rimuovi</button></div>`).join('')}</div>` : ''}
@@ -499,6 +499,7 @@
     });
     document.querySelectorAll('.raccolta-sel').forEach((s) => {
       const r = raccoltaDi(s.dataset.opera, s);
+      s.querySelector('.raccolta-sel__label').translate = !r;     // il titolo di una raccolta non si traduce
       s.querySelector('.raccolta-sel__label').textContent = r ? corto(r.titolo) : dentro() ? 'Connetti' : 'Design e Arc..';
       s.querySelectorAll('[data-connetti]').forEach((v) => {
         const x = trova(v.dataset.connetti);

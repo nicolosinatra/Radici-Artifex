@@ -50,7 +50,7 @@
   // L'icona è quella del filtro "Ambiti Creativi"; con più ambiti vale l'ultimo, il più specifico (Casabella → Editoria)
   const icons = {};
   document.querySelectorAll('[data-filter="ambiti"] .chip__icon').forEach((img) => {
-    icons[img.parentElement.textContent.trim()] = img.getAttribute('src');
+    icons[window.LINGUA.originale(img.parentElement)] = img.getAttribute('src');
   });
   const type = (i) => OPERE[i].ambiti[OPERE[i].ambiti.length - 1];
   const pins = OPERE.map((o, i) => {

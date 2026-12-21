@@ -60,7 +60,7 @@
     [grid, simili].forEach((el) => { el.dataset.raccolta = r.id; });
     const p = R.privacyDi(r);
     testa.innerHTML = `
-      <div class="bacheca__nome"><h1 class="t-h2">${R.esc(r.titolo)}</h1>
+      <div class="bacheca__nome"><h1 class="t-h2" translate="no">${R.esc(r.titolo)}</h1>
         <p class="bacheca__info"><span>${R.conta(r)}</span><span class="bacheca__privacy">${p.icona}${p.nome}</span></p></div>
       <div class="bacheca__azioni">
         <button type="button" class="btn" data-modifica>Modifica</button>

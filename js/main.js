@@ -41,11 +41,12 @@
   menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-  // Toggle lingua (solo etichetta, come nel prototipo)
-  document.getElementById('lang-toggle').addEventListener('click', (e) => {
-    const code = e.currentTarget.querySelector('.lang-code');
-    code.textContent = code.textContent === 'EN' ? 'IT' : 'EN';
-  });
+  // Lingua: il pulsante mostra quella a cui si passa (EN → inglese, IT → italiano)
+  const code = document.querySelector('#lang-toggle .lang-code');
+  const mostraLingua = () => { code.textContent = window.LINGUA.attuale() === 'it' ? 'EN' : 'IT'; };
+  document.getElementById('lang-toggle').addEventListener('click', () => window.LINGUA.cambia(code.textContent.toLowerCase()));
+  document.addEventListener('linguacambiata', mostraLingua);
+  mostraLingua();
 
   // ---------- Comportamenti generici ----------
   // [data-toggle="#id"] → mostra/nasconde l'elemento indicato

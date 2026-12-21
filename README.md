@@ -24,6 +24,8 @@ Nessun framework né build: basta aprire `index.html`, oppure usare un server lo
 - `css/pages/*.css` — stili specifici di ogni pagina.
 - `js/main.js` — inserisce il menu in ogni pagina (si modifica in un solo punto) e gestisce le interazioni comuni
   (`data-expand`, `data-toggle`, `data-choice-group`, `data-check`).
+- `js/lingua.js` e `js/testi-en.js` — italiano/inglese dal pulsante "Lingua" del menu. I testi si scrivono in italiano; la traduzione
+  si aggiunge in `testi-en.js` con lo stesso identico testo come chiave. Vanno caricati nel `<head>` di ogni pagina.
 - `js/opere.js` — dati dei 16 artefatti della griglia (descrizione all'hover, scheda dettaglio, opere correlate),
   nello stesso ordine delle schede in `esplorare-griglia.html`.
 - `js/raccolte.js` (stili in `css/raccolte.css`) — popup di accesso e registrazione simulati come in Figma, salvataggio degli artefatti,

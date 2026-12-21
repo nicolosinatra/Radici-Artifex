@@ -17,7 +17,7 @@
     card.setAttribute('aria-label', `${o.title} — apri la scheda`);
 
     const tags = card.querySelector('.opera__tags');        // etichette cliccabili (filtri)
-    tags.innerHTML = pills([...tags.children].map((li) => li.textContent.trim()));
+    tags.innerHTML = pills([...tags.children].map((li) => window.LINGUA.originale(li)));
     card.insertAdjacentHTML('beforeend', `<p class="opera__desc">${esc(o.hover || '')}</p>`);
     const media = card.querySelector('.opera__media');
     const clip = document.createElement('div');            // ritaglia l'immagine
@@ -53,11 +53,14 @@
     .replace(/([a-zà-ù])([A-Z])/g, '$1 $2')              // "EnzoMari" → "Enzo Mari"
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  const INDEX = OPERE.map((o) => {
-    const names = [o.title, o.autore, o.archivio, ...o.tags, ...o.ambiti];
-    const all = [...names, o.hover, o.desc, o.data, o.ente, o.collocazione];
+  // In inglese si trovano sia le parole tradotte sia quelle originali
+  const inLingua = (list) => (window.LINGUA.attuale() === 'en' ? [...list, ...list.map((s) => window.LINGUA.traduci(s, 'en'))] : list);
+  const indice = () => OPERE.map((o) => {
+    const names = inLingua([o.title, o.autore, o.archivio, ...o.tags, ...o.ambiti]);
+    const all = [...names, ...inLingua([o.hover, o.desc, o.data, o.ente, o.collocazione])];
     return [...all.flatMap(words), ...names.map(norm)];  // i nomi anche tutti attaccati ("enzomari")
   });
+  let INDEX = indice();
   const found = (i, query) => query.every((q) => INDEX[i].some((w) => w.startsWith(q)));
 
   // Etichette sotto le immagini: ogni etichetta scelta deve essere presente nella scheda
@@ -84,7 +87,7 @@
     const query = words(search.value.toLowerCase());
     const active = [...document.querySelectorAll('[data-filter]')].map((g) => ({
       test: MATCH[g.dataset.filter],
-      values: [...g.querySelectorAll('.chip[aria-pressed="true"]:not([data-chip="all"])')].map((c) => c.textContent.trim()),
+      values: [...g.querySelectorAll('.chip[aria-pressed="true"]:not([data-chip="all"])')].map((c) => window.LINGUA.originale(c)),
     })).filter((f) => f.values.length);
 
     const visible = OPERE.map((o, i) => i).filter((i) => {
@@ -123,6 +126,7 @@
     window.scrollTo(0, 0);
   }
   document.addEventListener('chipchange', applyFilters);
+  document.addEventListener('linguacambiata', () => { INDEX = indice(); if (search.value) applyFilters(); });
   search.addEventListener('input', applyFilters);
   // Su telefono la ricerca è un'icona: toccandola si apre il pannello, con Invio si chiude e si vedono i risultati
   const phone = window.matchMedia('(max-width: 799.98px)');
