@@ -543,7 +543,10 @@ html:has(.header-band--testo) { scroll-padding-top: 145px; } /* ciò che riceve 
 /* con la tastiera basta il focus; dopo un clic del mouse invece l'icona non resta accesa */
 .media-hover:hover::after, .media-hover:has(:focus-visible)::after { opacity: 1; }
 .media-hover:hover .save-btn, .media-hover:has(:focus-visible) .save-btn, .media-hover .save-btn[aria-expanded="true"] { opacity: 1; }
-@media (hover: none) { .media-hover .save-btn { opacity: 1; } }
+@media (hover: none) {
+  .media-hover .save-btn { opacity: 1; }
+  .media-hover:hover::after { opacity: 0; } /* al tocco l'immagine non resta velata */
+}
 
 /* Telefono: popup di accesso compatto, senza grandi vuoti in altezza */
 @media (max-width: 799.98px) {

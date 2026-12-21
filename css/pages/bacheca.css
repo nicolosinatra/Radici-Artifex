@@ -79,3 +79,30 @@
 @media (min-width: 800px) { .drawer__grid { gap: 30px; } }
 .drawer .bacheca__col { gap: 15px; }
 @media (min-width: 800px) { .drawer .bacheca__col { gap: 30px; } }
+
+/* ---------- Telefono ---------- */
+/* Sulle immagini resta solo il segnalibro: raccolte, rimozione e ordine stanno nel pannello che apre (js/raccolte.js) */
+@media (max-width: 799.98px) {
+  .header-band { height: 105px; }
+  .bacheca { padding: 125px var(--side) 110px; }
+  body:has(.salva-menu:not([hidden])) .bacheca { padding-bottom: 80dvh; } /* anche le ultime immagini salgono sopra il pannello */
+  .bacheca__testa { padding: 0 0 25px; }
+  .bacheca__azioni { width: 100%; }
+  .bacheca__azioni .btn { flex: 1; min-height: 40px; }
+  .tile .raccolta-sel, .tile__ordine { display: none; }
+  .tile .save-btn { opacity: 1; right: 8px; bottom: 8px; }
+  .tile.media-hover::after { display: none; }
+  .tile--viva { cursor: auto; -webkit-touch-callout: none; }
+  .tile--viva:has([aria-expanded="true"]) { outline: 3px solid var(--c-orange); outline-offset: 2px; }
+
+  .drawer, .drawer:hover { height: 52px; }
+  .drawer { gap: 0; padding: 0 15px; overscroll-behavior: contain; }
+  .drawer.is-open { height: calc(100dvh - 120px); gap: 0; padding-bottom: 20px; }
+  .drawer__head { font-size: 14px; position: sticky; z-index: 2; top: 0; flex: none; display: flex; align-items: center; justify-content: space-between; height: 52px; background: #f1f1f1; white-space: nowrap; }
+  .drawer__head::after { content: ">"; transform: rotate(-90deg); }
+  .drawer__head:hover span { text-decoration: none; }
+  .drawer.is-open .drawer__head::after { transform: rotate(90deg); }
+  .drawer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:has(.drawer.is-open) { overflow: hidden; }
+  body:has(.drawer:not([hidden])):not(:has(:is(.salva-menu, #raccolta-modal):not([hidden]))) .avviso { bottom: 67px; }
+}

@@ -265,8 +265,8 @@
   function apriRaccolta({ raccolta, key } = {}) {
     let privacy = raccolta && PRIVACY[raccolta.privacy] ? raccolta.privacy : 'pubblico';
     nr.innerHTML = `
-      <form class="nr" role="dialog" aria-modal="true" aria-labelledby="nr-titolo">
-        <div class="nr__testa"><h2 class="nr__titolo" id="nr-titolo">${raccolta ? 'Modifica Raccolta' : 'Nuova Raccolta'}</h2><p>Collezione di Artefatti</p></div>
+      <form class="nr" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="nr-titolo">
+        ${X()}<div class="nr__testa"><h2 class="nr__titolo" id="nr-titolo">${raccolta ? 'Modifica Raccolta' : 'Nuova Raccolta'}</h2><p>Collezione di Artefatti</p></div>
         <div class="nr__campi">
           <div class="nr__gruppo"><label for="nr-nome">Titolo</label>
             <div class="nr__campo"><input id="nr-nome" type="text" maxlength="80" autocomplete="off" placeholder="Ex. “Underground”" value="${raccolta ? esc(raccolta.titolo) : ''}" /><span class="nr__mini" aria-hidden="true">Nome Raccolta</span></div></div>
@@ -308,7 +308,8 @@
       avvisa(key ? `Salvato in “${titolo}”` : `Raccolta “${titolo}” creata`);
     };
     apri(nr);
-    nome.focus({ preventScroll: true });
+    // su telefono, modificando, la tastiera si apre solo toccando il titolo
+    (raccolta && telefono.matches ? nr.querySelector('.nr') : nome).focus({ preventScroll: true });
   }
 
   function confermaElimina(r, fatto) {
@@ -323,7 +324,7 @@
     nr.querySelector('[data-annulla]').focus({ preventScroll: true });
   }
   nr.addEventListener('submit', (e) => { e.preventDefault(); invio(); });
-  nr.addEventListener('click', (e) => { if (e.target === nr || e.target.closest('[data-annulla]')) chiudi(); });
+  nr.addEventListener('click', (e) => { if (e.target === nr || e.target.closest('[data-annulla], [data-chiudi]')) chiudi(); });
 
   // ---------- Menu "Connetti" sopra le immagini ----------
   const menu = (key) => `
@@ -421,7 +422,11 @@
   pop.tabIndex = -1;
   pop.setAttribute('role', 'dialog');
   pop.setAttribute('aria-label', 'Raccolte di questo artefatto');
-  document.body.appendChild(pop);
+  // Su telefono è un pannello in basso, con un velo che copre la pagina: un tocco sul velo lo chiude
+  const velo = document.createElement('div');
+  velo.className = 'salva-velo';
+  document.body.append(velo, pop);
+  const telefono = window.matchMedia('(max-width: 799.98px)');
   const salvati = { btn: null };
 
   function riempiSalvati() {
@@ -431,7 +436,12 @@
     const dove = tutte.filter((r) => r.opere.includes(key)).sort((a, b) => (b.id === qui.id) - (a.id === qui.id));
     const altre = tutte.filter((r) => !r.opere.includes(key)).sort((a, b) => (b.id === qui.id) - (a.id === qui.id));
     const mini = (r) => `<span class="raccolta-sel__mini">${r.opere.length ? miniatura(r.opere[0], 1) : ''}</span><span class="raccolta-sel__nome" translate="no">${esc(r.titolo)}</span>`;
+    // Solo su telefono: l'artefatto scelto e, dentro la sua bacheca, il posto che occupa
+    const o = opera(key);
+    const n = qui && salvati.btn.closest('.tile--viva') ? qui.opere.indexOf(key) : -1;
+    const freccia = (d, label, off) => `<button type="button" data-ordina="${d}"${off ? ' disabled' : ''}>${label}</button>`;
     pop.innerHTML = `
+      <div class="salva-menu__testa">${X()}<span class="raccolta-sel__mini">${miniatura(key, 1)}</span><p>${o ? esc(o.title) : ''}</p></div>
       ${dove.length ? `<div class="salva-menu__gruppo"><p class="salva-menu__titolo">Salvato in</p>
         ${dove.map((r) => `<div class="salva-menu__voce">${mini(r)}<button type="button" class="salva-menu__togli" data-togli="${r.id}" aria-label="Rimuovi da ${esc(r.titolo)}">Rimuovi</button></div>`).join('')}</div>` : ''}
       <div class="salva-menu__gruppo"><p class="salva-menu__titolo">${dove.length ? 'Aggiungi a un’altra raccolta' : 'Dove vuoi salvarlo?'}</p>
@@ -441,11 +451,20 @@
           <input type="search" placeholder="Search" />
         </label>
         <div class="raccolta-sel__lista">${altre.map((r) => `<button type="button" class="raccolta-sel__voce" data-aggiungi="${r.id}">${mini(r)}<span class="save-btn" aria-hidden="true"></span></button>`).join('')}</div>` : ''}
-        <button type="button" class="raccolta-sel__new" ${CREA}><span class="plus-circle" aria-hidden="true"></span>Crea una nuova raccolta</button></div>`;
+        <button type="button" class="raccolta-sel__new" ${CREA}><span class="plus-circle" aria-hidden="true"></span>Crea una nuova raccolta</button></div>
+      ${n >= 0 && qui.opere.length > 1 ? `<div class="salva-menu__gruppo salva-menu__ordine"><p class="salva-menu__titolo">Posizione nella raccolta</p>
+        <div>${freccia(-1, '&lt; Prima', n === 0)}<span>${n + 1} / ${qui.opere.length}</span>${freccia(1, 'Dopo &gt;', n === qui.opere.length - 1)}</div></div>` : ''}`;
     return dove.length;
   }
   // Accanto al segnalibro, sempre dentro lo schermo
   function posizionaSalvati() {
+    if (telefono.matches) {                                // in basso, sopra la tastiera quando è aperta
+      const v = window.visualViewport;
+      const tastiera = v && v.scale < 1.01 ? Math.max(0, window.innerHeight - v.height - v.offsetTop) : 0;
+      pop.style.transform = '';
+      pop.style.setProperty('--tastiera', `${Math.round(tastiera)}px`);
+      return;
+    }
     const b = salvati.btn.getBoundingClientRect();
     const { offsetWidth: w, offsetHeight: h } = pop;
     const W = document.documentElement.clientWidth;
@@ -454,6 +473,14 @@
     const top = sotto ? b.bottom + 10 : Math.max(10, b.top - 10 - h >= 10 ? b.top - 10 - h : window.innerHeight - 10 - h);
     pop.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
   }
+  // Telefono: l'immagine della bacheca resta visibile sopra il pannello
+  function mostraOpera() {
+    const t = telefono.matches && salvati.btn.closest('.tile--viva');
+    if (!t) return;
+    const b = t.getBoundingClientRect();
+    const spazio = pop.getBoundingClientRect().top - 115;
+    window.scrollBy({ top: b.top - 115 - Math.max(10, (spazio - b.height) / 2), behavior: 'instant' });
+  }
   function apriSalvati(btn, key) {
     salvati.btn = btn;
     pop.dataset.opera = key;
@@ -461,6 +488,8 @@
     pop.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
     posizionaSalvati();
+    pop.scrollTop = 0;
+    mostraOpera();
     pop.focus({ preventScroll: true });
   }
   function chiudiSalvati() {
@@ -473,6 +502,17 @@
     if (dentroPop && btn.isConnected) btn.focus({ preventScroll: true });
   }
   pop.addEventListener('click', (e) => {
+    if (e.target.closest('[data-chiudi]')) { chiudiSalvati(); return; }
+    const m = e.target.closest('[data-ordina]');
+    if (m) {
+      e.stopPropagation();
+      const key = pop.dataset.opera;
+      const r = raccoltaDi(key, salvati.btn);
+      sposta(r.id, key, r.opere.indexOf(key) + Number(m.dataset.ordina));
+      const b = pop.querySelector(`[data-ordina="${m.dataset.ordina}"]:not([disabled])`) || pop.querySelector('[data-ordina]:not([disabled])');
+      if (b) b.focus({ preventScroll: true });
+      return;
+    }
     const t = e.target.closest('[data-togli], [data-aggiungi]');
     if (!t) return;
     e.stopPropagation();                                   // il contenuto viene riscritto: per gli altri sarebbe un clic fuori
@@ -481,8 +521,11 @@
     if (r) (t.dataset.togli ? rimuovi : salva)(r, pop.dataset.opera);
   });
   document.addEventListener('click', (e) => { if (!e.target.closest('.salva-menu, [data-salva], .avviso')) chiudiSalvati(); });
-  document.addEventListener('scroll', (e) => { if (!pop.contains(e.target)) chiudiSalvati(); }, true);
-  window.addEventListener('resize', chiudiSalvati);
+  document.addEventListener('scroll', (e) => { if (!telefono.matches && !pop.contains(e.target)) chiudiSalvati(); }, true);
+  // su telefono la finestra cambia misura anche quando si apre la tastiera: il pannello resta
+  window.addEventListener('resize', () => { if (salvati.btn && telefono.matches) posizionaSalvati(); else chiudiSalvati(); });
+  telefono.addEventListener('change', chiudiSalvati);
+  if (window.visualViewport) ['resize', 'scroll'].forEach((t) => window.visualViewport.addEventListener(t, () => { if (salvati.btn && telefono.matches) posizionaSalvati(); }));
   window.addEventListener('keydown', (e) => {              // Esc chiude solo questo, non la scheda sotto
     if (e.key !== 'Escape' || !salvati.btn || aperto) return;
     e.stopPropagation();
@@ -517,7 +560,18 @@
     } else if (chi && !dentro()) chi.remove();
   }
 
-  window.RACCOLTE = { controllaPopup: () => { if (salvati.btn && !salvati.btn.isConnected) chiudiSalvati(); }, dentro, elenco, trova, attiva, sposta, elimina, conta, miniatura, privacyDi, menu, aggiorna, chiudiMenu, chiediAccesso, apriRaccolta, confermaElimina, esc };
+  // Dopo che la bacheca è stata ridisegnata: su telefono il pannello segue l'artefatto, se è ancora lì
+  function controllaPopup() {
+    if (!salvati.btn || salvati.btn.isConnected) return;
+    const b = telefono.matches && [...document.querySelectorAll('.tile--viva [data-salva]')].find((x) => x.dataset.salva === pop.dataset.opera);
+    if (!b) { chiudiSalvati(); return; }
+    salvati.btn = b;
+    b.setAttribute('aria-expanded', 'true');
+    riempiSalvati();
+    mostraOpera();
+  }
+
+  window.RACCOLTE = { controllaPopup, dentro, elenco, trova, attiva, sposta, elimina, conta, miniatura, privacyDi, menu, aggiorna, chiudiMenu, chiediAccesso, apriRaccolta, confermaElimina, esc };
 
   document.addEventListener('raccoltecambiate', () => {
     aggiorna();

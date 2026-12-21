@@ -89,7 +89,7 @@
     const punti = (o) => o.tags.reduce((s, t) => s + 2 * (tags.get(t) || 0), 0) + o.ambiti.reduce((s, a) => s + (ambiti.get(a) || 0), 0);
     const altre = OPERE.filter((o) => !r.opere.includes(o.img)).sort((a, b) => punti(b) - punti(a)).slice(0, MAX_SIMILI);
     simili.innerHTML = altre.length
-      ? colonne(altre, 4, (o) => `<figure class="tile media-hover" style="aspect-ratio:${o.ratio}">${immagine(o)}${salva(o)}</figure>`)
+      ? colonne(altre, wide.matches ? 4 : 2, (o) => `<figure class="tile media-hover" style="aspect-ratio:${o.ratio}">${immagine(o)}${salva(o)}</figure>`)
       : '<p>Hai già salvato tutti gli artefatti.</p>';
     R.aggiorna();
     R.controllaPopup();

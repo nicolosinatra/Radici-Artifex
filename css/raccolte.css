@@ -139,6 +139,44 @@
 .salva-menu__togli { flex: none; font-size: 12px; text-decoration: underline; text-underline-position: from-font; }
 .salva-menu__togli:hover { color: var(--c-orange); }
 
+/* Telefono: pannello in basso a tutta larghezza, con velo sulla pagina */
+.salva-velo, .salva-menu__testa, .salva-menu__ordine, .nr > .close-x { display: none; }
+@media (max-width: 799.98px) {
+  html:has(.salva-menu:not([hidden])), html:has(#raccolta-modal:not([hidden])) { overflow: hidden; }
+  .salva-velo { position: fixed; z-index: 119; inset: 0; background: rgba(58, 33, 18, .25); }
+  .salva-velo:has(+ .salva-menu:not([hidden])) { display: block; }
+  .salva-menu {
+    top: auto; right: 0; bottom: var(--tastiera, 0px);
+    width: auto;
+    max-height: calc(100dvh - 115px - var(--tastiera, 0px));
+    gap: 20px;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+    border-top: 1.5px solid var(--c-orange);
+    border-radius: 20px 20px 0 0;
+    overscroll-behavior: contain;
+  }
+  .salva-menu:not([hidden]) { animation: pannello-su .25s cubic-bezier(.2, .8, .2, 1); }
+  .salva-menu__testa { position: sticky; z-index: 1; top: -20px; display: flex; align-items: center; gap: 15px; margin-top: -20px; padding: 20px 45px 15px 0; border-bottom: 1px solid var(--c-brown); background: var(--c-white); font-size: 14px; font-weight: 400; line-height: 1.2; }
+  .salva-menu__testa .raccolta-sel__mini { border-radius: 0; }
+  .salva-menu .close-x { top: 26px; right: -2px; }
+  .salva-menu__gruppo { gap: 10px; }
+  .salva-menu__titolo { font-size: 14px; }
+  .salva-menu .raccolta-sel__lista { gap: 0; max-height: none; overflow: visible; }
+  .salva-menu .raccolta-sel__voce, .salva-menu__voce { padding: 5px 0; }
+  .salva-menu :is(.raccolta-sel__nome, .raccolta-sel__new) { font-size: 14px; font-weight: 300; }
+  .salva-menu__togli { padding: 14px 0 14px 10px; font-size: 14px; }
+  .salva-menu .raccolta-sel__search { flex: none; }
+  .salva-menu:not(:has(.raccolta-sel__voce:nth-child(6))) .raccolta-sel__search { display: none; } /* poche raccolte: la ricerca non serve */
+  .salva-menu__ordine { display: flex; }
+  .salva-menu__ordine > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .salva-menu__ordine button { flex: 1; height: 44px; border: 1px solid var(--c-brown); background: var(--c-bg); }
+  .salva-menu__ordine button:active { background: var(--c-orange); border-color: var(--c-orange); color: var(--c-bg); }
+  .salva-menu__ordine button:disabled { opacity: .3; }
+  .salva-menu__ordine span { min-width: 60px; text-align: center; }
+}
+@keyframes pannello-su { from { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .salva-menu { animation: none !important; } }
+
 /* Miniatura ritagliata come in Figma (js: RACCOLTE.miniatura) */
 .mini { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mini-ritaglio { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: hidden; }
@@ -207,7 +245,20 @@
 .nr__azioni { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
 .nr__azioni .btn { min-width: 186px; font-size: var(--fs-body); }
 .nr__avviso { text-align: center; font-size: var(--fs-body); line-height: 1.3; overflow-wrap: anywhere; }
-@media (max-width: 799.98px) { .nr { padding: 50px 40px; } }
+@media (max-width: 799.98px) {
+  /* in alto, così la tastiera non copre i campi; pagina sfocata come nel popup di accesso */
+  #raccolta-modal { align-items: flex-start; padding-block: 15px 20px; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); background: rgba(252, 252, 252, .4); }
+  .nr { position: relative; gap: 20px; padding: 30px 20px 25px; }
+  .nr:focus { outline: none; }
+  .nr > .close-x { display: block; top: 20px; right: 18px; }
+  .nr__testa { padding: 0 40px; }
+  .nr__titolo { font-size: 28px; }
+  .nr__campi { gap: 15px; }
+  .nr__scelta, .nr__opzione { padding: 10px 15px; }
+  .nr__opzione { min-height: 52px; font-size: 14px; }
+  .nr__azioni { flex-wrap: nowrap; width: 100%; margin-top: 5px; }
+  .nr__azioni .btn { flex: 1; min-width: 0; min-height: 44px; }
+}
 
 /* ---------- Avviso in basso ("Salvato in ...") ---------- */
 .avviso {
@@ -228,5 +279,9 @@
   line-height: 1.2;
 }
 .avviso:empty { display: none; }
+@media (max-width: 799.98px) {
+  .avviso button { margin: -12px -20px -12px 0; padding: 14px 20px 14px 0; }
+  body:has(:is(.salva-menu, #raccolta-modal):not([hidden])) .avviso { bottom: auto; top: 40px; }  /* non copre pannello e popup */
+}
 .avviso button, .avviso a { flex: none; text-decoration: underline; text-underline-position: from-font; }
 .avviso button:hover, .avviso a:hover { color: var(--c-orange); }

@@ -128,16 +128,33 @@
   document.addEventListener('chipchange', applyFilters);
   document.addEventListener('linguacambiata', () => { INDEX = indice(); if (search.value) applyFilters(); });
   search.addEventListener('input', applyFilters);
-  // Su telefono la ricerca è un'icona: toccandola si apre il pannello, con Invio si chiude e si vedono i risultati
+  // Su telefono la ricerca è un'icona: toccandola si allarga, senza aprire i filtri. Con Invio o toccando fuori torna un'icona
+  // (arancione se c'è una ricerca attiva). Con i filtri aperti è già larga, e Invio li chiude per mostrare i risultati.
   const phone = window.matchMedia('(max-width: 799.98px)');
   const toggle = document.querySelector('.filters-toggle');
+  const barra = document.querySelector('.explore-bar');
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
-  search.addEventListener('focus', () => { if (phone.matches && !isOpen()) toggle.click(); });
+  const cerca = () => barra.classList.contains('is-cerca');
+  search.addEventListener('focus', () => { if (phone.matches && !isOpen()) barra.classList.add('is-cerca'); });
+  search.addEventListener('blur', () => barra.classList.remove('is-cerca'));
   search.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' || !phone.matches || !isOpen()) return;
+    if (e.key !== 'Enter' || !phone.matches) return;
     search.blur();
-    toggle.click();
+    if (isOpen()) toggle.click();
   });
+  // Il tocco fuori serve solo a chiudere la ricerca: non apre l'artefatto che sta sotto il dito (navbar e "Map" invece funzionano)
+  let soloChiudi = false;
+  document.addEventListener('pointerdown', (e) => {
+    const fuori = cerca() && !e.target.closest('.search');
+    soloChiudi = fuori && !e.target.closest('.site-logo, .utente, .menu-btn, .view-switch');
+    if (fuori) search.blur();                              // su iPhone il tocco su un'immagine non toglie il focus da solo
+  }, true);
+  document.addEventListener('click', (e) => {
+    if (!soloChiudi) return;
+    soloChiudi = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
   document.getElementById('griglia-azzera').addEventListener('click', () => {
     clearFilters();
     applyFilters();
@@ -309,4 +326,39 @@
   if (opera >= 0) openScheda(opera);
 
   window.ESPLORARE = { apri: openScheda, visibili: () => shown }; // usato da js/mappa.js
+
+  // ---------- Presentazione della sezione ----------
+  // Come in Figma, si apre entrando in Esplorare (griglia o mappa); una volta chiusa non torna più per tutta la visita.
+  // Non compare a chi arriva da un link a un artefatto o a una ricerca, che coprirebbe.
+  const VISTA = 'artifex.presentazione';
+  let vista = false;
+  try { vista = sessionStorage.getItem(VISTA) === '1'; } catch { /* memoria bloccata: si mostra */ }
+  const params = new URLSearchParams(location.search);
+  if (!vista && !params.has('opera') && !params.has('q')) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="intro" id="intro">
+        <section class="intro__box" role="dialog" aria-labelledby="intro-titolo">
+          <button type="button" class="close-x" aria-label="Chiudi"><span class="x-disegnata"></span></button>
+          <p class="intro__num" aria-hidden="true">[1]</p>
+          <div class="intro__testo">
+            <h2 class="t-h1" id="intro-titolo">Esplorare</h2>
+            <p class="t-body">In questa sezione puoi cercare ispirazione consultando gli artefatti digitalizzati dei patrimoni culturali creativi contenuti in Artifex, raggruppati per ambito e tipologia.</p>
+          </div>
+        </section>
+      </div>`);
+    const intro = document.getElementById('intro');
+    // la X usa le linee del menu, inserite da js/main.js
+    document.addEventListener('DOMContentLoaded', () => { intro.querySelector('.x-disegnata').innerHTML = document.getElementById('menu-btn').innerHTML; });
+    const chiudi = () => {
+      try { sessionStorage.setItem(VISTA, '1'); } catch { /* tornerà alla prossima pagina */ }
+      document.removeEventListener('click', fuori, true);
+      document.removeEventListener('keydown', esc27, true);
+      intro.classList.add('is-chiusa');
+      setTimeout(() => intro.remove(), 250);
+    };
+    const fuori = (e) => { if (!e.target.closest('.intro__box') || e.target.closest('.close-x')) chiudi(); }; // il clic fuori fa anche ciò che deve
+    const esc27 = (e) => { if (e.key === 'Escape') chiudi(); };
+    document.addEventListener('click', fuori, true);
+    document.addEventListener('keydown', esc27, true);
+  }
 })();
