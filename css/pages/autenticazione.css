@@ -19,7 +19,7 @@ body.bg-grey { background: var(--c-grey); }
   object-fit: cover;
 }
 @media (max-width: 799px) {
-  .auth-gif { align-items: center; }
+  .auth-gif { align-items: flex-end; bottom: 15px; }   /* in basso: spunta sotto al riquadro */
   .auth-gif img { width: 100%; height: auto; aspect-ratio: 375 / 225.6; }
 }
 
@@ -87,7 +87,7 @@ body.bg-grey { background: var(--c-grey); }
 
 /* Telefono: riquadri compatti, senza grandi vuoti in altezza */
 @media (max-width: 799.98px) {
-  .auth { padding: 120px var(--side) 40px; }
+  .auth { padding: 120px var(--side) clamp(40px, 100svh - 575px, 140px); }   /* più spazio sotto: il riquadro sta sopra il centro e lascia vedere la gif */
   .auth-card { padding: 35px 25px 30px; border-radius: 40px; }
   .auth-card__passo { gap: 25px; }
   .auth-card__head { gap: 12px; }

@@ -151,6 +151,9 @@
     (e.shiftKey ? f[f.length - 1] : f[0]).focus();
   }, true);
 
+  // Il menu si apre al posto del popup, non dietro
+  document.addEventListener('click', (e) => { if (aperto && e.target.closest('#menu-btn')) chiudi(); }, true);
+
   // ---------- Popup di accesso (tre passi, come nel prototipo) ----------
   const campo = (label, value) => `
     <button type="button" class="field campo-auto" data-campo aria-pressed="false">

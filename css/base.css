@@ -423,19 +423,24 @@ html:has(.header-band--testo) { scroll-padding-top: 145px; } /* ciò che riceve 
 .modal-backdrop {
   position: fixed;
   z-index: 130; /* sopra anche la scheda dettaglio della griglia */
-  left: 0; right: 0; bottom: 0;
-  top: 115px;
+  inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0 var(--side);
+  padding: 115px var(--side) 0;     /* il velo copre tutto, il popup sta sotto la navbar */
   -webkit-backdrop-filter: blur(15px);
   backdrop-filter: blur(15px);
-  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.4));
+  background: rgba(255, 255, 255, .4);
 }
 .modal-backdrop[hidden] { display: none; }
-@media (min-width: 800px) { .modal-backdrop { top: 135px; } }
-@media (min-width: 1280px) { .modal-backdrop { top: 165px; } }
+@media (min-width: 800px) { .modal-backdrop { padding-top: 135px; } }
+@media (min-width: 1280px) { .modal-backdrop { padding-top: 165px; } }
+/* Popup con la pagina sfocata: logo, profilo e menu restano nitidi e cliccabili sopra il velo.
+   Lo sfondo della navbar (.header-band, .explore-bar) resta sotto il velo e continua a coprire i contenuti che scorrono */
+html:has(#login-modal:not([hidden])) :is(.site-logo, .utente, .menu-btn) { z-index: 131; }
+@media (max-width: 799.98px) {
+  html:has(#raccolta-modal:not([hidden])) :is(.site-logo, .utente, .menu-btn) { z-index: 131; }
+}
 
 .modal {
   position: relative;
