@@ -1,4 +1,4 @@
-// ARTIFEX — Esplorare (griglia): descrizione e raccolta all'hover, scheda dettaglio al clic.
+// ARTIFEX — Esplorare: filtri, ricerca e scheda dettaglio (griglia e mappa); nella griglia anche descrizione e raccolta all'hover.
 // I dati delle opere sono in js/opere.js (window.OPERE), nello stesso ordine delle schede.
 (function () {
   const OPERE = window.OPERE || [];
@@ -98,6 +98,7 @@
   // Etichette sotto le immagini: ogni etichetta scelta deve essere presente nella scheda
   const tagBar = document.getElementById('griglia-etichette');
   let activeTags = [];
+  let shown = OPERE.map((o, i) => i);                     // opere visibili ora
   let relatedSet = null;                                  // opere collegate, da "Espandi" nella scheda
   const sameTag = (a, b) => norm(a) === norm(b);          // "EnzoMari" = "Enzo Mari"
   const hasTag = (list, t) => list.some((x) => sameTag(x, t));
@@ -121,19 +122,19 @@
       values: [...g.querySelectorAll('.chip[aria-pressed="true"]:not([data-chip="all"])')].map((c) => c.textContent.trim()),
     })).filter((f) => f.values.length);
 
-    const visible = cards.filter((card, i) => {
+    const visible = OPERE.map((o, i) => i).filter((i) => {
       const show = found(i, query)
         && (!relatedSet || relatedSet.refs.includes(i))
         && activeTags.every((t) => hasTag(OPERE[i].tags, t))
         && active.every((f) => f.values.some((v) => f.test(OPERE[i], v)));
-      card.hidden = !show;
+      if (cards[i]) cards[i].hidden = !show;
       return show;
     });
 
     // Senza filtri ogni scheda torna nella sua colonna; altrimenti si riempie sempre la colonna più corta
     const heights = cols.map(() => 0);
     const order = relatedSet ? relatedSet.refs : cards.map((c, i) => i); // le collegate dalla più vicina
-    order.forEach((i) => {
+    if (cards.length) order.forEach((i) => {
       const card = cards[i];
       if (!active.length && !query.length && !activeTags.length && !relatedSet) { homeCol[i].appendChild(card); return; }
       if (card.hidden) return;
@@ -149,23 +150,36 @@
     document.querySelectorAll('.griglia .opera [data-tag]').forEach((b) => b.setAttribute('aria-pressed', String(hasTag(activeTags, b.dataset.tag))));
     if (focused !== document.activeElement && focused.isConnected) focused.focus({ preventScroll: true });
 
+    shown = visible;
+    document.dispatchEvent(new CustomEvent('operefiltrate')); // la mappa aggiorna i segnaposto
+
     empty.hidden = visible.length > 0;
     status.textContent = visible.length === 1 ? '1 artefatto trovato' : `${visible.length} artefatti trovati`;
     window.scrollTo(0, 0);
   }
   document.addEventListener('chipchange', applyFilters);
   search.addEventListener('input', applyFilters);
+  // Su telefono la ricerca è un'icona: toccandola si apre il pannello, con Invio si chiude e si vedono i risultati
+  const phone = window.matchMedia('(max-width: 799.98px)');
+  const toggle = document.querySelector('.filters-toggle');
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  search.addEventListener('focus', () => { if (phone.matches && !isOpen()) toggle.click(); });
+  search.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !phone.matches || !isOpen()) return;
+    search.blur();
+    toggle.click();
+  });
   document.getElementById('griglia-azzera').addEventListener('click', () => {
     clearFilters();
     applyFilters();
   });
-  document.querySelector('.griglia').addEventListener('click', (e) => {
+  (document.querySelector('.griglia') || tagBar).addEventListener('click', (e) => {
     const tag = e.target.closest('[data-tag]');
     if (tag) toggleTag(tag.dataset.tag);
     if (e.target.closest('[data-collegate]')) { relatedSet = null; applyFilters(); }
   });
 
-  // Ricerca arrivata dalla pagina della mappa (esplorare-griglia.html?q=...)
+  // Ricerca nell'indirizzo (?q=...)
   const q = new URLSearchParams(location.search).get('q');
   if (q) { search.value = q; applyFilters(); }
 
@@ -183,13 +197,11 @@
   const panel = document.getElementById('scheda');
   let lastFocus = null;
 
-  // Immagine: se è la stessa della scheda in griglia, riusa il suo ritaglio (alcune immagini sono croppate)
+  // Immagine: se è quella dell'opera e in Figma è ritagliata, usa lo stesso ritaglio
   function media(img, ref, alt) {
-    const card = cards[ref];
-    const gridImg = card && card.querySelector('.opera__img');
-    if (gridImg && gridImg.getAttribute('src').endsWith(img)) {
-      const ratio = card.querySelector('.opera__media').style.aspectRatio;
-      return `<div class="scheda__crop" style="aspect-ratio:${ratio}" role="img" aria-label="${esc(alt)}">${card.querySelector('.opera__clip').outerHTML}</div>`;
+    const o = OPERE[ref];
+    if (o && o.crop && o.img === img) {
+      return `<div class="scheda__crop" style="aspect-ratio:${o.crop.ratio}" role="img" aria-label="${esc(alt)}"><div class="opera__clip"><img class="opera__img opera__img--crop" src="${IMG}${img}" alt="" style="${o.crop.style}" loading="lazy" /></div></div>`;
     }
     return `<img src="${IMG}${img}" alt="${esc(alt)}" loading="lazy" />`;
   }
@@ -324,4 +336,6 @@
     closeMenus();
     closeScheda();
   });
+
+  window.ESPLORARE = { apri: openScheda, visibili: () => shown }; // usato da js/mappa.js
 })();

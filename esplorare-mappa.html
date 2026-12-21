@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
   <title>Esplorare (mappa) — ARTIFEX</title>
+  <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/pages/esplorare.css" />
 </head>
@@ -14,21 +15,19 @@
     <img src="assets/img/logo-artifex-mobile.svg" alt="ARTIFEX" />
   </a>
 
-  <!-- Mappa Mapbox (stessa mappa incorporata nel prototipo Figma).
+  <!-- Mappa Mapbox: segnaposto e stile in js/mappa.js.
        Il token NON è nel repository: va messo in js/config.local.js (vedi js/config.example.js). -->
-  <div class="mappa">
-    <iframe id="mappa-frame" title="Mappa degli archivi ARTIFEX"></iframe>
+  <div class="mappa" id="mappa" role="region" aria-label="Mappa degli artefatti"></div>
+
+  <div class="mappa__info">
+    <p class="sr-only" id="griglia-stato" role="status"></p>
+    <ul class="opera__tags griglia__etichette" id="griglia-etichette" aria-label="Etichette attive" hidden></ul>
+    <div class="griglia__vuota" id="griglia-vuota" hidden>
+      <p>Nessun artefatto trovato.</p>
+      <button type="button" class="btn" id="griglia-azzera">Azzera ricerca e filtri</button>
+    </div>
+    <button type="button" class="mappa__altri" id="mappa-altri" hidden></button>
   </div>
-  <script src="js/config.local.js"></script>
-  <script>
-    (function () {
-      var token = window.MAPBOX_TOKEN;
-      if (!token) { console.warn('Mappa: manca MAPBOX_TOKEN in js/config.local.js'); return; }
-      document.getElementById('mappa-frame').src =
-        'https://api.mapbox.com/styles/v1/nicolosinatra/cmcbp3p0h002f01s498awfozv.html?title=false&access_token=' +
-        encodeURIComponent(token) + '&zoomwheel=false#7.45/44.558/10.755';
-    })();
-  </script>
 
   <!-- Barra filtri e ricerca -->
   <div class="explore-bar">
@@ -92,12 +91,11 @@
 
   <a href="esplorare-griglia.html" class="view-switch">Grid</a>
 
-  <script>
-    // La mappa Mapbox non è filtrabile da qui: con Invio la ricerca si apre nella griglia
-    document.querySelector('.explore-bar .search input').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && this.value.trim()) location.href = 'esplorare-griglia.html?q=' + encodeURIComponent(this.value.trim());
-    });
-  </script>
+  <script src="js/config.local.js"></script>
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.js"></script>
+  <script src="js/opere.js"></script>
+  <script src="js/esplorare.js"></script>
+  <script src="js/mappa.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

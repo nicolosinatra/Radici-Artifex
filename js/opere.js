@@ -1,6 +1,7 @@
 // ARTIFEX — dati degli artefatti della griglia (ricavati dal prototipo Figma).
 // L'ordine segue le schede in esplorare-griglia.html: la scheda n. i usa OPERE[i].
 // "ref" nelle opere correlate = indice della scheda della griglia da aprire (null se non è in griglia).
+// "coord" = [longitudine, latitudine] della collocazione, per la mappa; "crop" = ritaglio dell'immagine come in Figma.
 // "ambiti" = ambiti creativi usati dai filtri (nomi uguali alle voci del filtro); periodo e fondo si ricavano da "data" e "archivio".
 window.OPERE = [
   {
@@ -22,6 +23,7 @@ window.OPERE = [
     "archivio": "Mario Bellini",
     "ente": "CSAC. Centro Studi e Archivio della Comunicazione",
     "collocazione": "CSAC. Centro Studi e Archivio della Comunicazione",
+    "coord": [10.34736, 44.85627],
     "simili": [
       {
         "img": "735c6204499f3a73897b51329f8d91d261360dcd.png",
@@ -106,6 +108,7 @@ window.OPERE = [
     "archivio": "Enzo Mari",
     "ente": "CSAC. Centro Studi e Archivio della Comunicazione",
     "collocazione": "CSAC. Centro Studi e Archivio della Comunicazione",
+    "coord": [10.34736, 44.85627],
     "simili": [
       {
         "img": "ebd803750ad26d75f013c3ecf050d12756c5e690.png",
@@ -190,6 +193,8 @@ window.OPERE = [
     "archivio": "ArchiNervi",
     "ente": "Centro studi e archivio della comunicazione (CSAC)",
     "collocazione": "Centro studi e archivio della comunicazione (CSAC)",
+    "coord": [10.34736, 44.85627],
+    "crop": { "ratio": "1026.15 / 1276.00", "style": "width:201.73%;height:100%;top:0%;left:-50.86%" },
     "simili": [
       {
         "img": "20d964f591d70363358a23ed2eeb58fb1f9de53b.png",
@@ -274,6 +279,8 @@ window.OPERE = [
     "archivio": "ArchiNervi",
     "ente": "Kaiser Steel Corporation",
     "collocazione": "Museo nazionale delle arti del XXI secolo (MAXXI) >",
+    "coord": [12.46667, 41.92882],
+    "crop": { "ratio": "1619.96 / 1276.00", "style": "width:127.78%;height:100%;top:0%;left:-13.89%" },
     "simili": [
       {
         "img": "47eae3e155378c332299d3c16c5a1e028d8b081e.png",
@@ -358,6 +365,7 @@ window.OPERE = [
     "archivio": "Achille e Pier Giacomo Castiglioni",
     "ente": "CSAC. Centro Studi e Archivio della Comunicazione",
     "collocazione": "CSAC. Centro Studi e Archivio della Comunicazione",
+    "coord": [10.34736, 44.85627],
     "simili": [
       {
         "img": "4204f3c19c25a4d064510055508bdf026f20f02e.png",
@@ -442,6 +450,8 @@ window.OPERE = [
     "archivio": "ArchiNervi",
     "ente": "Kaiser Steel Corporation",
     "collocazione": "Yamoussoukro",
+    "coord": [-5.2776, 6.82001],
+    "crop": { "ratio": "1846.45 / 1276.00", "style": "width:112.11%;height:100%;top:0%;left:-6.05%" },
     "simili": [
       {
         "img": "ebd803750ad26d75f013c3ecf050d12756c5e690.png",
@@ -526,6 +536,7 @@ window.OPERE = [
     "archivio": "Achille e Pier Giacomo Castiglioni",
     "ente": "CSAC. Centro Studi e Archivio della Comunicazione",
     "collocazione": "CSAC. Centro Studi e Archivio della Comunicazione",
+    "coord": [10.34736, 44.85627],
     "simili": [
       {
         "img": "47eae3e155378c332299d3c16c5a1e028d8b081e.png",
@@ -610,6 +621,7 @@ window.OPERE = [
     "archivio": "Achille e Pier Giacomo Castiglioni",
     "ente": "CSAC. Centro Studi e Archivio della Comunicazione",
     "collocazione": "CSAC. Centro Studi e Archivio della Comunicazione",
+    "coord": [10.34736, 44.85627],
     "simili": [
       {
         "img": "4204f3c19c25a4d064510055508bdf026f20f02e.png",
@@ -695,6 +707,8 @@ window.OPERE = [
     "archivio": "Alessandro Mendini",
     "ente": "CSAC. Centro Studi e Archivio della Comunicazione",
     "collocazione": "CSAC. Centro Studi e Archivio della Comunicazione",
+    "coord": [10.34736, 44.85627],
+    "crop": { "ratio": "417.99 / 512.66", "style": "width:173.69%;height:199.74%;top:-44.12%;left:-32.11%" },
     "simili": [
       {
         "img": "fb0cdca1aaf82b84f7aaf4c12118093ae01d34c7.png",
@@ -779,6 +793,7 @@ window.OPERE = [
     "archivio": "Enzo Mari",
     "ente": "CSAC. Centro Studi e Archivio della Comunicazione",
     "collocazione": "CSAC. Centro Studi e Archivio della Comunicazione",
+    "coord": [10.34736, 44.85627],
     "simili": [
       {
         "img": "20d964f591d70363358a23ed2eeb58fb1f9de53b.png",
@@ -863,6 +878,8 @@ window.OPERE = [
     "archivio": "Cartoline del primo Centenario verdiano",
     "ente": "Fratelli Bocchialini (editore) ; Società cementi (Borgo Val di Taro)",
     "collocazione": "Fondazione Cariparma",
+    "coord": [10.32594, 44.79833],
+    "crop": { "ratio": "345.80 / 222.86", "style": "width:104.55%;height:100%;top:0%;left:-2.27%" },
     "simili": [
       {
         "img": "4597c052264e347b4ea849c6704cc7eaf0a59e04.png",
@@ -947,6 +964,7 @@ window.OPERE = [
     "archivio": "ArchiNervi",
     "ente": "Kaiser Steel Corporation",
     "collocazione": "Museo nazionale delle arti del XXI secolo (MAXXI) >",
+    "coord": [12.46667, 41.92882],
     "simili": [
       {
         "img": "20d964f591d70363358a23ed2eeb58fb1f9de53b.png",
@@ -1031,6 +1049,7 @@ window.OPERE = [
     "archivio": "ArchiNervi",
     "ente": "Pitt Rivers Museum - Photograph Collection",
     "collocazione": "Gran Bretagna, Regno Unito",
+    "coord": [-1.25506, 51.75876],
     "simili": [
       {
         "img": "c78584266c0de6e8d3ea0181be0f503528d20a0a.png",
@@ -1115,6 +1134,7 @@ window.OPERE = [
     "archivio": "ArchiNervi",
     "ente": "CSAC. Centro Studi e Archivio della Comunicazione",
     "collocazione": "Museo nazionale delle arti del XXI secolo (MAXXI)",
+    "coord": [12.46667, 41.92882],
     "simili": [
       {
         "img": "47eae3e155378c332299d3c16c5a1e028d8b081e.png",
@@ -1199,6 +1219,7 @@ window.OPERE = [
     "archivio": "Enzo Mari",
     "ente": "CSAC. Centro Studi e Archivio della Comunicazione",
     "collocazione": "CSAC. Centro Studi e Archivio della Comunicazione",
+    "coord": [10.34736, 44.85627],
     "simili": [
       {
         "img": "20d964f591d70363358a23ed2eeb58fb1f9de53b.png",
@@ -1283,6 +1304,7 @@ window.OPERE = [
     "archivio": "Roberto Menghi",
     "ente": "CSAC. Centro Studi e Archivio della Comunicazione",
     "collocazione": "CSAC. Centro Studi e Archivio della Comunicazione",
+    "coord": [10.34736, 44.85627],
     "simili": [
       {
         "img": "47eae3e155378c332299d3c16c5a1e028d8b081e.png",

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Esplorare — griglia e mappa (barra filtri condivisa)
    ========================================================================== */
-:root { --bar-top: 120px; --grid-top: 260px; --grid-title: 20px; }
+:root { --bar-top: 120px; --grid-top: 200px; --grid-title: 20px; }
 @media (min-width: 800px)  { :root { --bar-top: 140px; --grid-top: 221px; --grid-title: 24px; } }
 @media (min-width: 1280px) { :root { --grid-title: 28px; } }
 
@@ -17,6 +17,16 @@
   gap: 30px;
   padding: var(--bar-top) 0 30px;
   background: var(--c-bg);
+}
+/* Mappa: barra senza sfondo, la mappa si vede e si usa anche lì sotto.
+   Con i filtri aperti torna lo sfondo sfocato di Figma (bianco 40%, background blur 30 = 15px in CSS), altrimenti non si leggono */
+.mappa-page .explore-bar { background: none; pointer-events: none; }
+.mappa-page .explore-bar :is(.filters-toggle, .search) { pointer-events: auto; }
+.mappa-page .explore-bar:has(.filters.is-open) {
+  background: rgba(255, 255, 255, .4);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  pointer-events: auto;
 }
 .explore-bar__row {
   display: flex;
@@ -34,14 +44,15 @@
   align-items: center;
   width: 100%;
   height: 39px;
-  padding: 10px;
+  padding: 10px 9px; /* + 1px di bordo = 10px, come in Figma */
   background: var(--c-white);
   border: 1px solid var(--c-brown);
   font-weight: 300;
   line-height: 1.2;
 }
 @media (min-width: 800px) { .filters-toggle { width: 300px; } }
-.filters-toggle__chevron { width: 10px; height: 20px; transform: rotate(90deg); transition: transform .2s; }
+/* ruotata di 90°: i margini riportano l'ingombro a quello visibile (21 × 11px), così il padding a destra è come a sinistra */
+.filters-toggle__chevron { flex: none; width: 11.47px; height: 21.31px; margin: -4.92px 4.92px; transform: rotate(90deg); transition: transform .2s; }
 .filters-toggle[aria-expanded="true"] .filters-toggle__chevron { transform: rotate(-90deg); }
 
 .search {
@@ -76,6 +87,16 @@
 .search:focus-within { outline: 2px solid var(--c-orange); outline-offset: 1px; }
 
 /* Filtri aperti: "Filtri" sparisce e la ricerca occupa tutta la larghezza (si chiude con "Close") */
+/* Telefono, pannello chiuso: "Filtri" stretto e ricerca ridotta a un'icona rotonda; toccandola si apre il pannello (js/esplorare.js) */
+@media (max-width: 799.98px) {
+  .explore-bar:not(:has(.filters.is-open)) .explore-bar__row { flex-direction: row; justify-content: space-between; }
+  .explore-bar:not(:has(.filters.is-open)) .filters-toggle { width: auto; height: 38px; gap: 20px; }
+  .explore-bar:not(:has(.filters.is-open)) .search { position: relative; justify-content: center; width: 38px; height: 38px; padding: 0; gap: 0; cursor: pointer; }
+  .explore-bar:not(:has(.filters.is-open)) .search input { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  /* ricerca attiva: l'icona resta arancione */
+  .explore-bar:not(:has(.filters.is-open)) .search:has(input:not(:placeholder-shown)) { background: var(--c-orange); border-color: var(--c-orange); }
+  .explore-bar:not(:has(.filters.is-open)) .search:has(input:not(:placeholder-shown)) .search__icon { filter: brightness(0) invert(1); }
+}
 .explore-bar:has(.filters.is-open) .filters-toggle { display: none; }
 .explore-bar:has(.filters.is-open) .search { flex: 1 1 auto; height: 52px; }
 .explore-bar:has(.filters.is-open) .search input { width: 100%; }
@@ -337,4 +358,64 @@ html.scheda-aperta { overflow: hidden; }
 
 /* ---------- Mappa ---------- */
 .mappa { position: fixed; inset: 0; z-index: 1; }
-.mappa iframe { width: 100%; height: 100%; border: 0; display: block; }
+.mappa .mapboxgl-map, .mappa.mapboxgl-map { font: inherit; position: fixed; }
+.mappa__errore { position: absolute; inset: 0; display: grid; place-items: center; padding: 40px; text-align: center; }
+/* Segnaposto: numero (se è un gruppo) e icona dell'ambito, titolo all'hover */
+.pin { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 40px; height: 40px; }
+.pin__num { font-size: 18px; font-weight: 400; line-height: 1; }
+.pin__num:empty { display: none; }
+.pin:hover, .pin:focus-visible { z-index: 2; }
+.pin__icon { width: auto; height: auto; max-width: 34px; max-height: 32px; transition: transform .15s; }
+.pin:hover .pin__icon, .pin:focus-visible .pin__icon { transform: scale(1.25); }
+.pin:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 1px; }
+.pin__label {
+  position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 220px; padding: 5px 10px;
+  background: var(--c-white); border: 1px solid var(--c-brown);
+  font-size: 12px; font-weight: 300; line-height: 1.2; text-align: center;
+  visibility: hidden; pointer-events: none;
+}
+.pin:hover .pin__label, .pin:focus-visible .pin__label { visibility: visible; }
+.pin.is-active { z-index: 1; }
+.pin.is-active .pin__icon { transform: scale(1.25); }
+.pin.is-active .pin__label { visibility: hidden; }
+/* Card di anteprima, a destra dell'icona (posizione da js/mappa.js) */
+.anteprima {
+  position: fixed; z-index: 47; left: 0; top: 0;
+  display: flex; flex-direction: column; align-items: flex-start;
+  width: min(315px, 100vw - 66px); /* su telefono resta il posto per l'icona a sinistra */
+  padding: 9px; overflow-y: auto;
+  background: var(--c-bg); border: 1px solid var(--c-brown);
+}
+.anteprima[hidden], .anteprima__testo[hidden] { display: none; }
+.anteprima:focus { outline: none; }
+.anteprima > * { flex: none; }
+.anteprima__chiudi { position: relative; align-self: flex-end; width: 30px; height: 30px; margin-bottom: 10px; }
+.anteprima__chiudi > span { position: absolute; left: -2.5px; top: -.5px; width: 40px; height: 35px; transform: scale(.88); transform-origin: 0 0; } /* la X del menu, a 30px */
+.anteprima__chiudi .menu-btn__bar--top { transform: matrix(.70711, .70711, -.70711, .70711, 8.946, .27); }
+.anteprima__chiudi .menu-btn__bar--mid { opacity: 0; }
+.anteprima__chiudi .menu-btn__bar--bot { transform: matrix(.70711, -.70711, .70711, .70711, 2.558, 2.675); }
+.anteprima__img { position: relative; width: 100%; aspect-ratio: 295 / 168.4; overflow: hidden; }
+.anteprima__img > img { width: 100%; height: 100%; object-fit: cover; }
+.anteprima__crop { position: absolute; left: 0; top: 50%; width: 100%; transform: translateY(-50%); overflow: hidden; }
+.anteprima__crop--alto { top: 0; transform: none; } /* immagini verticali: si vede la parte alta */
+.anteprima__crop img { position: absolute; max-width: none; }
+.anteprima__testa { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; width: 100%; margin-top: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--c-brown); text-align: left; }
+.anteprima__titolo { min-width: 0; overflow-wrap: break-word; font-family: var(--f-serif); font-size: 24px; font-weight: 400; line-height: 1; }
+.anteprima__testa .filters-toggle__chevron { margin-top: 3px; margin-bottom: -10px; }
+.anteprima__testa[aria-expanded="true"] .filters-toggle__chevron { transform: rotate(-90deg); }
+.anteprima__testo { margin-top: 15px; font-weight: 300; line-height: 1.2; white-space: pre-line; }
+.anteprima__espandi { margin-top: 20px; }
+@media (min-width: 800px) { .anteprima__titolo { font-size: 32px; } }
+/* Etichette attive e avvisi, sotto la barra dei filtri */
+.mappa__info {
+  position: fixed; z-index: 2; top: var(--bar-h, var(--grid-top)); left: var(--side); right: var(--side);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 15px; pointer-events: none;
+}
+@media (min-width: 800px) { .mappa__info { left: 40px; right: 40px; } }
+.mappa__info > * { pointer-events: auto; }
+.mappa__info .griglia__etichette { padding: 0; }
+.mappa__info .griglia__vuota { padding: 15px; background: var(--c-white); border: 1px solid var(--c-brown); }
+.mappa__altri { padding: 5px 10px; background: var(--c-white); border: 1px solid var(--c-brown); font-size: 12px; font-weight: 300; line-height: 1.2; }
+.mappa__altri[hidden] { display: none; }
+.mappa__altri:hover { background: var(--c-orange); border-color: var(--c-orange); color: var(--c-bg); }
